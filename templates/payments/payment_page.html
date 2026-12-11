@@ -1,0 +1,254 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | Betageri</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #fffaf4;
+            color: #44232a;
+        }
+
+        .navbar {
+            background: #722c35;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #e5c783;
+            text-decoration: none;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .navbar span {
+            color: #fffaf4;
+            font-size: 14px;
+        }
+
+        .payment-container {
+            max-width: 620px;
+            margin: 55px auto;
+            padding: 35px;
+            background: white;
+            border: 1px solid #eadfce;
+            border-radius: 9px;
+            box-shadow: 0 8px 25px rgba(68, 35, 42, 0.06);
+        }
+
+        .payment-container > h1 {
+            color: #722c35;
+            font-size: 30px;
+            font-weight: normal;
+            margin-bottom: 12px;
+        }
+
+        .payment-container > p {
+            color: #806d64;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .payment-order-summary {
+            background: #fffaf4;
+            border: 1px solid #eee2d2;
+            border-left: 4px solid #c6a15b;
+            padding: 22px;
+            margin: 28px 0;
+            border-radius: 5px;
+        }
+
+        .payment-order-summary h2 {
+            color: #722c35;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .payment-order-summary p {
+            color: #806d64;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .payment-order-summary h3 {
+            color: #44232a;
+            font-size: 23px;
+        }
+
+        .payment-container form h2 {
+            color: #722c35;
+            font-size: 19px;
+            margin: 25px 0 15px;
+        }
+
+        .payment-method-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 1px solid #eadfce;
+            border-radius: 5px;
+            color: #59443e;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .payment-method-option:hover {
+            border-color: #c6a15b;
+            background: #fffaf4;
+        }
+
+        .payment-method-option input {
+            accent-color: #722c35;
+            width: 17px;
+            height: 17px;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background: #722c35;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #44232a;
+        }
+
+        .payment-test-note {
+            margin-top: 23px;
+            padding: 14px;
+            background: #fff5e5;
+            border: 1px solid #ead8b8;
+            border-radius: 5px;
+            color: #765b2e !important;
+            font-size: 13px !important;
+            text-align: center;
+        }
+
+        footer {
+            background: #44232a;
+            color: #fffaf4;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 65px;
+        }
+
+        footer h2 {
+            color: #e5c783;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #e8d9c9;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .payment-container {
+                margin: 30px 14px;
+                padding: 23px 17px;
+            }
+
+            .payment-container > h1 {
+                font-size: 25px;
+            }
+
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">BETAGERI</a>
+    <span>Secure Checkout</span>
+</header>
+
+<main class="payment-container">
+
+    <h1>Complete Your Payment</h1>
+    <p>Choose your preferred payment method.</p>
+
+    <div class="payment-order-summary">
+        <h2>Order Summary</h2>
+        <p>Order Number: #{{ order.id }}</p>
+        <h3>Total Amount: ₹{{ order.total_amount }}</h3>
+    </div>
+
+    <form method="POST"
+          action="{% url 'process_mock_payment' order.id %}">
+
+        {% csrf_token %}
+
+        <h2>Select Payment Method</h2>
+
+        {% for radio in form.payment_method %}
+            <label class="payment-method-option">
+                {{ radio.tag }}
+                {{ radio.choice_label }}
+            </label>
+        {% endfor %}
+
+        <h2>Test Payment Result</h2>
+
+        {% for radio in form.payment_result %}
+            <label class="payment-method-option">
+                {{ radio.tag }}
+                {{ radio.choice_label }}
+            </label>
+        {% endfor %}
+
+        <button type="submit" class="checkout-btn">
+            Pay ₹{{ order.total_amount }}
+        </button>
+
+    </form>
+
+    <p class="payment-test-note">
+        Development Mode: This is a simulated payment.
+        No real money will be deducted.
+    </p>
+
+</main>
+
+<footer>
+    <h2>BETAGERI</h2>
+    <p>Tradition Woven Into Every Thread.</p>
+</footer>
+
+</body>
+</html>

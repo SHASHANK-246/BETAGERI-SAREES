@@ -1,0 +1,488 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop Sarees | Betageri</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Georgia, serif;
+            background: #fffaf4;
+            color: #44232a;
+        }
+
+        /* NAVBAR */
+        .shop-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 7%;
+            background: #44232a;
+            border-bottom: 2px solid #c6a15b;
+        }
+
+        .shop-logo {
+            color: #e5c783;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-decoration: none;
+        }
+
+        .shop-navbar nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        .shop-navbar nav a,
+        .shop-login {
+            color: #fffaf4;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .shop-navbar nav a:hover,
+        .shop-login:hover {
+            color: #e5c783;
+        }
+
+        /* SHOP HEADING */
+        .shop-container {
+            max-width: 1250px;
+            margin: auto;
+            padding: 55px 25px 70px;
+        }
+
+        .shop-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            color: #b08b45;
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .shop-heading h1 {
+            color: #722c35;
+            font-size: 36px;
+            margin: 12px 0;
+        }
+
+        .shop-heading p:last-child {
+            color: #806f70;
+            font-size: 15px;
+        }
+
+        /* SEARCH */
+        .search-form {
+            display: flex;
+            gap: 12px;
+            max-width: 850px;
+            margin: 35px auto 45px;
+            padding: 18px;
+            background: #f7eee2;
+            border: 1px solid #e3d1b1;
+            border-radius: 8px;
+        }
+
+        .search-form input,
+        .search-form select {
+            flex: 1;
+            min-width: 0;
+            padding: 13px;
+            border: 1px solid #d8c7ad;
+            border-radius: 5px;
+            background: #fff;
+            font-size: 14px;
+            color: #44232a;
+        }
+
+        .search-form button {
+            padding: 13px 28px;
+            background: #722c35;
+            color: #fffaf4;
+            border: 1px solid #c6a15b;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .search-form button:hover {
+            background: #44232a;
+            color: #e5c783;
+        }
+
+        /* PRODUCT GRID */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 28px;
+        }
+
+        .product-card {
+            background: #fff;
+            border: 1px solid #e5d6bf;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: .3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(68, 35, 42, .13);
+            border-color: #c6a15b;
+        }
+
+        .product-image {
+            display: block;
+            width: 100%;
+            height: 310px;
+            background: #f4ece2;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .4s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.04);
+        }
+
+        .no-image {
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #806f70;
+            font-size: 14px;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            color: #a9823d;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .product-info h3 {
+            margin: 10px 0;
+            font-size: 19px;
+        }
+
+        .product-info h3 a {
+            color: #722c35;
+            text-decoration: none;
+        }
+
+        .product-info h3 a:hover {
+            color: #a9823d;
+        }
+
+        .shop-rating {
+            margin: 10px 0;
+            font-size: 13px;
+        }
+
+        .rating-stars {
+            color: #c49a43;
+            letter-spacing: 1px;
+        }
+
+        .rating-number {
+            color: #44232a;
+            font-weight: bold;
+        }
+
+        .rating-count {
+            color: #806f70;
+            font-size: 12px;
+        }
+
+        .no-reviews {
+            color: #806f70;
+            font-size: 13px;
+        }
+
+        .product-colour {
+            color: #76666a;
+            font-size: 13px;
+        }
+
+        .product-price {
+            color: #722c35;
+            font-size: 21px;
+            font-weight: bold;
+            margin: 12px 0;
+        }
+
+        .seller-name {
+            color: #806f70;
+            font-size: 12px;
+            border-top: 1px solid #eee2d2;
+            padding-top: 12px;
+        }
+
+        /* EMPTY PRODUCTS */
+        .empty-products {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            background: #f7eee2;
+            border: 1px solid #e3d1b1;
+            border-radius: 8px;
+        }
+
+        .empty-products h2 {
+            color: #722c35;
+        }
+
+        .empty-products p {
+            color: #806f70;
+        }
+
+        /* FOOTER */
+        .shop-footer {
+            text-align: center;
+            padding: 35px 20px;
+            background: #44232a;
+            border-top: 2px solid #c6a15b;
+            color: #e5c783;
+        }
+
+        .shop-footer h2 {
+            letter-spacing: 4px;
+        }
+
+        .shop-footer p {
+            color: #fffaf4;
+            font-size: 13px;
+        }
+
+        @media(max-width: 850px) {
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 600px) {
+            .shop-navbar {
+                padding: 18px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .shop-logo {
+                font-size: 22px;
+            }
+
+            .shop-navbar nav {
+                gap: 15px;
+            }
+
+            .shop-container {
+                padding: 35px 15px;
+            }
+
+            .shop-heading h1 {
+                font-size: 27px;
+            }
+
+            .search-form {
+                flex-direction: column;
+                padding: 13px;
+            }
+
+            .search-form button {
+                width: 100%;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .product-image {
+                height: 320px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="shop-navbar">
+
+    <a href="/" class="shop-logo">BETAGERI</a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'product_list' %}">Shop Sarees</a>
+        <a href="#footer">Contact</a>
+    </nav>
+
+    <div>
+        <a href="{% url 'login' %}" class="shop-login">Login</a>
+    </div>
+
+</header>
+
+<main class="shop-container">
+
+    <div class="shop-heading">
+        <p class="eyebrow">DISCOVER OUR COLLECTION</p>
+
+        <h1>Explore Beautiful Sarees</h1>
+
+        <p>Authentic craftsmanship, timeless elegance.</p>
+    </div>
+
+    <form method="GET" class="search-form">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Search sarees by name or colour..."
+            value="{{ search_query }}"
+        >
+
+        <select name="category">
+            <option value="">All Categories</option>
+
+            {% for category in categories %}
+                <option
+                    value="{{ category.slug }}"
+                    {% if selected_category == category.slug %}selected{% endif %}
+                >
+                    {{ category.name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Search Sarees</button>
+
+    </form>
+
+    <div class="product-grid">
+
+        {% for product in products %}
+
+            <div class="product-card">
+
+                <a href="{% url 'product_detail' product.id %}"
+                   class="product-image">
+
+                    {% if product.cover_image %}
+                        <img
+                            src="{{ product.cover_image.url }}"
+                            alt="{{ product.name }}"
+                        >
+                    {% else %}
+                        <div class="no-image">
+                            Image coming soon
+                        </div>
+                    {% endif %}
+
+                </a>
+
+                <div class="product-info">
+
+                    <p class="product-category">
+                        {{ product.category.name }}
+                    </p>
+
+                    <h3>
+                        <a href="{% url 'product_detail' product.id %}">
+                            {{ product.name }}
+                        </a>
+                    </h3>
+
+                    {% if product.review_count > 0 %}
+
+                        <div class="shop-rating">
+
+                            <span class="rating-stars">
+                                {% for star in "12345" %}
+                                    {% if forloop.counter <= product.average_rating %}
+                                        ★
+                                    {% else %}
+                                        ☆
+                                    {% endif %}
+                                {% endfor %}
+                            </span>
+
+                            <span class="rating-number">
+                                {{ product.average_rating|floatformat:1 }}/5
+                            </span>
+
+                            <span class="rating-count">
+                                ({{ product.review_count }} reviews)
+                            </span>
+
+                        </div>
+
+                    {% else %}
+
+                        <p class="no-reviews">No reviews yet</p>
+
+                    {% endif %}
+
+                    <p class="product-colour">
+                        Colour: {{ product.colour }}
+                    </p>
+
+                    <p class="product-price">
+                        ₹{{ product.price|floatformat:2 }}
+                    </p>
+
+                    <p class="seller-name">
+                        Sold by {{ product.seller.store_name }}
+                    </p>
+
+                </div>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-products">
+                <h2>No sarees found</h2>
+                <p>Try another search or category.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</main>
+
+<footer id="footer" class="shop-footer">
+    <h2>BETAGERI</h2>
+    <p>Tradition Woven Into Every Thread.</p>
+</footer>
+
+</body>
+</html>

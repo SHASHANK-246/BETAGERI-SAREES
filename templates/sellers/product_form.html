@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if edit_mode %}Update Saree{% else %}Add Saree{% endif %} | Betageri</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fffaf4;
+            color: #44232a;
+        }
+
+        .navbar {
+            background: #44232a;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            color: #e5c783;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            border: 1px solid #c6a15b;
+            padding: 9px 18px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            background: #c6a15b;
+            color: #44232a;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin: 40px 15px 25px;
+        }
+
+        .page-heading h1 {
+            color: #722c35;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #806f68;
+        }
+
+        .container {
+            max-width: 780px;
+            margin: 0 auto 50px;
+            padding: 35px;
+            background: white;
+            border: 1px solid #eee3d5;
+            border-radius: 14px;
+            box-shadow: 0 6px 25px rgba(68,35,42,0.07);
+        }
+
+        .form-intro {
+            margin-bottom: 25px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #eee5dc;
+        }
+
+        .form-intro h2 {
+            color: #722c35;
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .form-intro p {
+            color: #887d75;
+            font-size: 14px;
+        }
+
+        form p {
+            margin-bottom: 19px;
+        }
+
+        form label {
+            display: block;
+            font-weight: 600;
+            color: #44232a;
+            margin-bottom: 8px;
+        }
+
+        input:not([type="checkbox"]):not([type="file"]),
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #e0d6cc;
+            border-radius: 7px;
+            font-size: 15px;
+            font-family: inherit;
+            background: #fffdfa;
+            color: #44232a;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px dashed #c6a15b;
+            border-radius: 7px;
+            background: #fffaf4;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #722c35;
+            box-shadow: 0 0 0 3px rgba(114,44,53,0.10);
+        }
+
+        input[type="checkbox"] {
+            accent-color: #722c35;
+        }
+
+        .helptext {
+            display: block;
+            color: #887d75;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .errorlist {
+            color: #c62828;
+            font-size: 13px;
+            list-style: none;
+            margin-bottom: 8px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 14px;
+            background: #722c35;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #44232a;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #722c35;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: #a77d3c;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 22px;
+            color: #887d75;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 17px 5%;
+            }
+
+            .brand {
+                font-size: 21px;
+            }
+
+            .container {
+                margin: 20px 12px 35px;
+                padding: 22px 17px;
+            }
+
+            .page-heading h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="brand">BETAGERI</a>
+        <a href="{% url 'seller_dashboard' %}" class="nav-link">
+            Dashboard
+        </a>
+    </nav>
+
+    <section class="page-heading">
+        {% if edit_mode %}
+            <h1>Update Your Saree</h1>
+        {% else %}
+            <h1>Add Your Saree Collection</h1>
+        {% endif %}
+        <p>Showcase your beautiful sarees to customers across India.</p>
+    </section>
+
+    <div class="container">
+
+        <div class="form-intro">
+            <h2>Product Information</h2>
+            <p>Fill in the details below to add a saree to your store.</p>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="submit-btn">
+                {% if edit_mode %}
+                    Update Saree
+                {% else %}
+                    Add Saree
+                {% endif %}
+            </button>
+        </form>
+
+        <a href="{% url 'seller_dashboard' %}" class="back-link">
+            ← Back to Seller Dashboard
+        </a>
+
+    </div>
+
+    <footer class="footer">
+        © 2026 Betageri | Tradition Woven Into Every Thread.
+    </footer>
+
+</body>
+</html>

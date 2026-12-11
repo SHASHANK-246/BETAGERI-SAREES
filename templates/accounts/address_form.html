@@ -1,0 +1,295 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title|default:"Delivery Address" }} | BETAGERI</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #fffaf4;
+            color: #44232a;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: linear-gradient(120deg, #44232a, #722c35);
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(68, 35, 42, 0.12);
+        }
+
+        .logo {
+            color: #e5c783;
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .navbar nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .navbar nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .navbar nav a:hover {
+            color: #e5c783;
+        }
+
+        .address-form-container {
+            max-width: 650px;
+            margin: 45px auto;
+            padding: 35px;
+            background: white;
+            border: 1px solid #eadbd5;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px rgba(68, 35, 42, 0.07);
+        }
+
+        .heading-label {
+            color: #b18b48;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .address-form-container h1 {
+            color: #722c35;
+            font-size: 28px;
+            margin: 0 0 10px;
+        }
+
+        .description {
+            color: #80666a;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #44232a;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-group input:not([type="checkbox"]),
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dfcec7;
+            border-radius: 7px;
+            background: #fffdfb;
+            color: #44232a;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #a87943;
+            box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.14);
+        }
+
+        .form-group textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 22px 0;
+            padding: 14px;
+            background: #fffaf4;
+            border: 1px solid #eadbd5;
+            border-radius: 8px;
+        }
+
+        .checkbox-group input {
+            width: 17px;
+            height: 17px;
+            accent-color: #722c35;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .save-btn {
+            background: #722c35;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .save-btn:hover {
+            background: #44232a;
+            transform: translateY(-1px);
+        }
+
+        .back-link {
+            color: #722c35;
+            text-decoration: none;
+            margin-left: 15px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: #a87943;
+        }
+
+        .errorlist {
+            color: #b00020;
+            font-size: 13px;
+            margin-top: 7px;
+            padding-left: 18px;
+        }
+
+        .non-field-errors {
+            color: #b00020;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        @media(max-width: 700px) {
+            .address-form-container {
+                margin: 25px 15px;
+                padding: 25px 20px;
+            }
+
+            .address-form-container h1 {
+                font-size: 24px;
+            }
+
+            .back-link {
+                display: inline-block;
+                margin: 15px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">BETAGERI</a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'address_list' %}">My Addresses</a>
+    </nav>
+</header>
+
+<main class="address-form-container">
+
+    <div class="heading-label">Customer Address Book</div>
+
+    <h1>{{ title|default:"Add Delivery Address" }}</h1>
+
+    <p class="description">
+        Enter your delivery details carefully so your saree reaches you safely.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="non-field-errors">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {% for field in form %}
+
+            <div class="form-group">
+
+                {% if field.name != "is_default" %}
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+                {% endif %}
+
+                {% if field.name == "is_default" %}
+
+                    <div class="checkbox-group">
+                        {{ field }}
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+                    </div>
+
+                {% else %}
+
+                    {{ field }}
+
+                {% endif %}
+
+                {% if field.help_text %}
+                    <small>{{ field.help_text }}</small>
+                {% endif %}
+
+                {% if field.errors %}
+                    <div class="errorlist">
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+        <button type="submit" class="save-btn">
+            Save Address
+        </button>
+
+        <a href="{% url 'address_list' %}" class="back-link">
+            Cancel
+        </a>
+
+    </form>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,363 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist | Betageri</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fffaf4;
+            color: #44232a;
+        }
+
+        .navbar {
+            background: #44232a;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #e5c783;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-decoration: none;
+        }
+
+        .navbar nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .navbar nav a,
+        .nav-actions a {
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .navbar nav a:hover,
+        .nav-actions a:hover {
+            color: #e5c783;
+        }
+
+        .nav-actions a {
+            border: 1px solid #c6a15b;
+            padding: 9px 17px;
+            border-radius: 6px;
+        }
+
+        .shop-container {
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 0 22px;
+            min-height: 65vh;
+        }
+
+        .shop-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .eyebrow {
+            color: #a9823d;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .shop-heading h1 {
+            color: #722c35;
+            font-size: 32px;
+            margin: 12px 0;
+        }
+
+        .shop-heading > p:last-child {
+            color: #887d75;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .wishlist-card {
+            background: white;
+            border: 1px solid #eee3d5;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(68,35,42,0.06);
+            transition: 0.3s;
+        }
+
+        .wishlist-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(68,35,42,0.12);
+        }
+
+        .wishlist-product-link {
+            display: block;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .wishlist-product-image {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            display: block;
+            background: #f5eee6;
+        }
+
+        .wishlist-product-details {
+            padding: 20px 20px 10px;
+        }
+
+        .wishlist-product-details h3 {
+            color: #722c35;
+            font-size: 19px;
+            margin: 0 0 12px;
+        }
+
+        .wishlist-price {
+            color: #722c35;
+            font-size: 23px;
+            font-weight: bold;
+            margin: 0 0 10px;
+        }
+
+        .wishlist-description {
+            color: #887d75;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .wishlist-actions {
+            display: flex;
+            gap: 10px;
+            padding: 15px 20px 20px;
+        }
+
+        .wishlist-actions form {
+            flex: 1;
+        }
+
+        .wishlist-actions button {
+            width: 100%;
+            padding: 11px 8px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .wishlist-cart-btn {
+            background: #722c35;
+            color: white;
+            border: 1px solid #722c35;
+        }
+
+        .wishlist-cart-btn:hover {
+            background: #44232a;
+        }
+
+        .wishlist-remove-btn {
+            background: #fffaf4;
+            color: #a13c3c;
+            border: 1px solid #e3c4c4;
+        }
+
+        .wishlist-remove-btn:hover {
+            background: #a13c3c;
+            color: white;
+        }
+
+        .empty-cart {
+            background: white;
+            border: 1px solid #eee3d5;
+            padding: 60px 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(68,35,42,0.05);
+        }
+
+        .empty-cart h2 {
+            color: #722c35;
+            margin-bottom: 12px;
+        }
+
+        .empty-cart p {
+            color: #887d75;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #722c35;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: #44232a;
+        }
+
+        @media(max-width: 600px) {
+            .navbar {
+                padding: 17px 5%;
+            }
+
+            .logo {
+                font-size: 21px;
+            }
+
+            .navbar nav {
+                gap: 12px;
+            }
+
+            .shop-heading h1 {
+                font-size: 26px;
+            }
+
+            .wishlist-product-image {
+                height: 260px;
+            }
+
+            .wishlist-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="/" class="logo">BETAGERI</a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'product_list' %}">Shop Sarees</a>
+        <a href="{% url 'wishlist' %}">Wishlist</a>
+    </nav>
+
+    <div class="nav-actions">
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+
+</header>
+
+<main class="shop-container">
+
+    <div class="shop-heading">
+        <p class="eyebrow">YOUR FAVOURITES</p>
+        <h1>My Wishlist ❤️</h1>
+        <p>Your favourite sarees, saved in one place.</p>
+    </div>
+
+    {% if wishlist_items %}
+
+        <div class="product-grid">
+
+            {% for item in wishlist_items %}
+
+                <div class="wishlist-card">
+
+                    <a href="{% url 'product_detail' item.product.id %}"
+                       class="wishlist-product-link">
+
+                        {% if item.product.cover_image %}
+                            <img
+                                src="{{ item.product.cover_image.url }}"
+                                alt="{{ item.product.name }}"
+                                class="wishlist-product-image"
+                            >
+                        {% endif %}
+
+                        <div class="wishlist-product-details">
+
+                            <h3>{{ item.product.name }}</h3>
+
+                            <p class="wishlist-price">
+                                ₹{{ item.product.price }}
+                            </p>
+
+                            <p class="wishlist-description">
+                                Beautiful craftsmanship, timeless elegance.
+                            </p>
+
+                        </div>
+
+                    </a>
+
+                    <div class="wishlist-actions">
+
+                        <form method="POST"
+                              action="{% url 'add_to_cart' item.product.id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="wishlist-cart-btn">
+                                🛒 Add to Cart
+                            </button>
+
+                        </form>
+
+                        <form method="POST"
+                              action="{% url 'remove_from_wishlist' item.id %}">
+
+                            {% csrf_token %}
+
+                            <button type="submit" class="wishlist-remove-btn">
+                                Remove ❤️
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-cart">
+            <h2>Your wishlist is empty!</h2>
+            <p>Explore our beautiful sarees and save your favourites.</p>
+
+            <a href="{% url 'product_list' %}" class="btn">
+                Explore Sarees
+            </a>
+        </div>
+
+    {% endif %}
+
+</main>
+
+</body>
+</html>

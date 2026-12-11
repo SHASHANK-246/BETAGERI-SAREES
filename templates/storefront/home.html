@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Betageri | Tradition Woven Into Every Thread</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="heritage-home">
+
+<<header class="heritage-navbar">
+
+    <a href="/" class="heritage-logo">
+        <span>BETAGERI</span>
+        <small>THE HERITAGE OF INDIAN SAREES</small>
+    </a>
+
+    <nav class="heritage-nav">
+        <a href="#home">Home</a>
+        <a href="#collections">Collections</a>
+        <a href="#craft">Our Craft</a>
+        <a href="#about">Our Story</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="heritage-actions">
+
+
+        <div class="login-dropdown">
+            <button type="button" class="heritage-login">
+                Register ▾
+            </button>
+
+            <div class="login-dropdown-menu">
+                <a href="{% url 'customer_register' %}">
+                    Customer Registration
+                </a>
+
+                <a href="{% url 'seller_register' %}">
+                    Seller / Weaver Registration
+                </a>
+            </div>
+        </div>
+
+        <div class="login-dropdown">
+            <button type="button" class="heritage-login">
+                Login ▾
+            </button>
+
+            <div class="login-dropdown-menu">
+                <a href="{% url 'login' %}?role=CUSTOMER">
+                    Customer Login
+                </a>
+
+                <a href="{% url 'login' %}?role=SELLER">
+                    Seller Login
+                </a>
+
+                <a href="{% url 'login' %}?role=ADMIN">
+                    Admin Login
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="heritage-hero" id="home">
+
+    <div class="heritage-hero-content">
+
+        <p class="heritage-eyebrow">
+            ✦ THE SOUL OF INDIAN TRADITION ✦
+        </p>
+
+        <h1>
+            Woven in Tradition.<br>
+            <span>Worn with Pride.</span>
+        </h1>
+
+        <p class="heritage-hero-description">
+            Discover the timeless beauty of Indian sarees.
+            From the hands of traditional handloom weavers
+            to the finest powerloom creations, every weave
+            carries a story of Indian craftsmanship.
+        </p>
+
+        <div class="heritage-hero-actions">
+            <a  class="heritage-primary-btn">
+                Discover Our Sarees
+            </a>
+
+            <a  class="heritage-outline-btn">
+                Explore Our Craft
+            </a>
+        </div>
+
+        <div class="heritage-hero-note">
+            <span>✦</span> Tradition Woven Into Every Thread
+        </div>
+
+    </div>
+
+    <div class="heritage-hero-decoration">
+        <div class="heritage-mandala">✺</div>
+        <p>INDIAN TEXTILE HERITAGE</p>
+    </div>
+
+</section>
+
+
+<!-- BRAND PROMISE -->
+
+<section class="heritage-strip">
+    <div>✦ Authentic Indian Sarees</div>
+    <div>✦ Handloom Heritage</div>
+    <div>✦ Powerloom Creations</div>
+    <div>✦ Weavers Across India</div>
+</section>
+
+
+<!-- COLLECTIONS -->
+
+<section class="heritage-collections" id="collections">
+
+    <div class="heritage-section-heading">
+        <p class="heritage-eyebrow">EXPLORE THE BEAUTY OF INDIA</p>
+        <h2>Collections That Tell a Story</h2>
+        <p>
+            A beautiful blend of tradition, artistry and
+            timeless Indian elegance.
+        </p>
+    </div>
+
+    <div class="heritage-category-grid">
+
+        <a href="{% url 'product_list' %}?fabric=SILK" class="heritage-category-card silk-card">
+            <div class="category-symbol">❋</div>
+            <div class="category-card-content">
+                <span>TIMELESS ELEGANCE</span>
+                <h3>Silk Sarees</h3>
+                <p>Rich textures and traditional beauty.</p>
+                <strong>Explore Collection →</strong>
+            </div>
+        </a>
+
+        <a href="{% url 'product_list' %}?fabric=COTTON" class="heritage-category-card cotton-card">
+            <div class="category-symbol">❀</div>
+            <div class="category-card-content">
+                <span>EVERYDAY GRACE</span>
+                <h3>Cotton Sarees</h3>
+                <p>Comfort woven with Indian simplicity.</p>
+                <strong>Explore Collection →</strong>
+            </div>
+        </a>
+
+        <a href="{% url 'product_list' %}?weave=HANDLOOM" class="heritage-category-card handloom-card">
+            <div class="category-symbol">✥</div>
+            <div class="category-card-content">
+                <span>MADE BY HAND</span>
+                <h3>Handloom Sarees</h3>
+                <p>Celebrating the skill of traditional weavers.</p>
+                <strong>Explore Collection →</strong>
+            </div>
+        </a>
+
+        <a href="{% url 'product_list' %}?weave=POWERLOOM" class="heritage-category-card powerloom-card">
+            <div class="category-symbol">✧</div>
+            <div class="category-card-content">
+                <span>CRAFTED WITH PRECISION</span>
+                <h3>Powerloom Sarees</h3>
+                <p>Beautiful designs made through modern weaving.</p>
+                <strong>Explore Collection →</strong>
+            </div>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- CRAFT SECTION -->
+
+<section class="heritage-craft" id="craft">
+
+    <div class="craft-heading">
+        <p class="heritage-eyebrow">TWO WEAVING TRADITIONS</p>
+        <h2>Different Looms. One Beautiful Heritage.</h2>
+        <p>
+            Every weaving method has its own place in India's
+            rich textile tradition.
+        </p>
+    </div>
+
+    <div class="craft-comparison">
+
+        <div class="craft-box handloom-box">
+            <span class="craft-number">01</span>
+            <p class="craft-label">THE ART OF HANDWEAVING</p>
+            <h3>Handloom</h3>
+            <p>
+                Sarees woven by skilled artisans using
+                hand-operated looms, carrying the beauty
+                of traditional weaving techniques.
+            </p>
+            <a href="{% url 'product_list' %}">Discover Handloom →</a>
+        </div>
+
+        <div class="craft-box powerloom-box">
+            <span class="craft-number">02</span>
+            <p class="craft-label">THE ART OF MACHINE WEAVING</p>
+            <h3>Powerloom</h3>
+            <p>
+                Sarees created using mechanically powered
+                looms, bringing consistent weaving and
+                a wide variety of designs.
+            </p>
+            <a href="{% url 'product_list' %}">Discover Powerloom →</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="heritage-about" id="about">
+
+    <div class="about-ornament">✺</div>
+
+    <p class="heritage-eyebrow">MORE THAN JUST A SAREE</p>
+
+    <h2>Every Thread Has a Story.<br>
+        Every Weaver Has a Legacy.</h2>
+
+    <p>
+        Betageri brings India's saree makers and saree lovers
+        together. We create a platform where weavers can
+        showcase their craftsmanship and customers can
+        discover sarees from across India.
+    </p>
+
+    <a # class="heritage-primary-btn">
+        Explore Betageri
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="heritage-footer" id="contact">
+
+    <div class="footer-brand">
+        <h2>BETAGERI</h2>
+        <p>Tradition Woven Into Every Thread.</p>
+    </div>
+
+
+    <div class="footer-bottom">
+        <p>Celebrating Indian Weaving Heritage</p>
+        <p>&copy; 2026 Betageri. All rights reserved.</p>
+    </div>
+
+</footer>
+
+</body>
+</html>

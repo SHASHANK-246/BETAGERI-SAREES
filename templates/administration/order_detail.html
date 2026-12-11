@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details | Betageri</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fffaf4;
+            color: #44232a;
+        }
+
+        header {
+            background: linear-gradient(120deg, #44232a, #722c35);
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 4px 15px rgba(68, 35, 42, 0.15);
+        }
+
+        header h2 {
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        header span {
+            color: #e5c783;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        h1 {
+            margin: 0;
+            color: #722c35;
+            font-size: 28px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #722c35;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #44232a;
+        }
+
+        .section {
+            background: white;
+            padding: 26px;
+            margin-bottom: 23px;
+            border-radius: 12px;
+            border: 1px solid #eadbd5;
+            box-shadow: 0 4px 14px rgba(68, 35, 42, 0.06);
+        }
+
+        .section h2 {
+            color: #722c35;
+            font-size: 19px;
+            margin-top: 0;
+            margin-bottom: 22px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid #eadbd5;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .detail-box {
+            background: #fffaf4;
+            padding: 17px;
+            border: 1px solid #f0e4dc;
+            border-radius: 9px;
+            min-width: 0;
+        }
+
+        .label {
+            display: block;
+            color: #80666a;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .value {
+            font-weight: bold;
+            color: #44232a;
+            overflow-wrap: anywhere;
+            line-height: 1.5;
+        }
+
+        .item {
+            padding: 20px 0;
+            border-bottom: 1px solid #eadbd5;
+        }
+
+        .item:first-child {
+            padding-top: 0;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+        }
+
+        .item h3 {
+            margin-top: 0;
+            color: #722c35;
+            font-size: 17px;
+            margin-bottom: 17px;
+        }
+
+        .status {
+            display: inline-block;
+            background: #f5e8df;
+            color: #722c35;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 23px;
+            color: #722c35;
+            border-top: 1px solid #eadbd5;
+            padding-top: 20px;
+            margin-bottom: 0;
+        }
+
+        .empty {
+            color: #80666a;
+            font-style: italic;
+            padding: 10px 0;
+        }
+
+        .status-form {
+            margin-top: 18px;
+        }
+
+        select {
+            padding: 12px;
+            width: 100%;
+            max-width: 350px;
+            border: 1px solid #eadbd5;
+            border-radius: 7px;
+            background: white;
+            color: #44232a;
+            font-size: 14px;
+        }
+
+        .primary-btn {
+            background: #722c35;
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .primary-btn:hover {
+            background: #44232a;
+        }
+
+        .cancel-btn {
+            background: #a83232;
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .cancel-btn:hover {
+            background: #812424;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 45px;
+            border-top: 1px solid #eadbd5;
+            color: #80666a;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 18px 20px;
+            }
+
+            .container {
+                margin-top: 24px;
+            }
+
+            .section {
+                padding: 19px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .total {
+                text-align: left;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>BETAGERI</h2>
+    <span>Admin Panel</span>
+</header>
+
+<div class="container">
+
+    <div class="top-section">
+        <h1>Order #{{ order.id }}</h1>
+
+        <a href="{% url 'admin_order_list' %}" class="back-btn">
+            ← Back to Orders
+        </a>
+    </div>
+
+    <div class="section">
+        <h2>Customer Information</h2>
+
+        <div class="details-grid">
+
+            <div class="detail-box">
+                <span class="label">Customer Name</span>
+                <span class="value">{{ order.full_name }}</span>
+            </div>
+
+            <div class="detail-box">
+                <span class="label">Email</span>
+                <span class="value">{{ order.email }}</span>
+            </div>
+
+            <div class="detail-box">
+                <span class="label">Phone Number</span>
+                <span class="value">{{ order.phone_number }}</span>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Delivery Address</h2>
+
+        <p>{{ order.address_line_1 }}</p>
+
+        {% if order.address_line_2 %}
+            <p>{{ order.address_line_2 }}</p>
+        {% endif %}
+
+        <p>{{ order.city }}, {{ order.state }}</p>
+        <p>PIN Code: {{ order.pincode }}</p>
+    </div>
+
+    <div class="section">
+        <h2>Purchased Products</h2>
+
+        {% for item in order.items.all %}
+
+            <div class="item">
+                <h3>{{ item.product.name }}</h3>
+
+                <div class="details-grid">
+
+                    <div class="detail-box">
+                        <span class="label">Quantity</span>
+                        <span class="value">{{ item.quantity }}</span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="label">Unit Price</span>
+                        <span class="value">₹{{ item.unit_price }}</span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="label">Subtotal</span>
+                        <span class="value">₹{{ item.subtotal }}</span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="label">Fulfillment Status</span>
+                        <span class="status">
+                            {{ item.get_fulfillment_status_display }}
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+        {% empty %}
+            <p class="empty">No products found.</p>
+        {% endfor %}
+
+        <h3 class="total">Grand Total: ₹{{ order.total_amount }}</h3>
+    </div>
+
+    <div class="section">
+        <h2>Payment Information</h2>
+
+        {% for payment in order.payments.all %}
+
+            <div class="item">
+                <div class="details-grid">
+
+                    <div class="detail-box">
+                        <span class="label">Payment Method</span>
+                        <span class="value">
+                            {{ payment.get_payment_method_display|default:"Not available" }}
+                        </span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="label">Payment Status</span>
+                        <span class="status">
+                            {{ payment.get_status_display }}
+                        </span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="label">Payment Amount</span>
+                        <span class="value">₹{{ payment.amount }}</span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="label">Transaction Reference</span>
+                        <span class="value">
+                            {{ payment.transaction_reference|default:"Not available" }}
+                        </span>
+                    </div>
+
+                    <div class="detail-box">
+                        <span class="label">Refund Reference</span>
+                        <span class="value">
+                            {{ payment.refund_reference|default:"Not available" }}
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+        {% empty %}
+            <p class="empty">No payment records found.</p>
+        {% endfor %}
+    </div>
+
+    <div class="section">
+        <h2>Order Status Management</h2>
+
+        <p>
+            <span class="label">Current Status</span>
+            <span class="status">{{ order.get_status_display }}</span>
+        </p>
+
+        <p>
+            <span class="label">Order Date</span>
+            <strong>{{ order.created_at|date:"d M Y, h:i A" }}</strong>
+        </p>
+
+        {% if order.status != "CANCELLED" and order.status != "DELIVERED" %}
+
+            <form method="POST"
+                  action="{% url 'admin_update_order_status' order.id %}"
+                  class="status-form">
+
+                {% csrf_token %}
+
+                <label class="label" for="status">
+                    Select New Order Status
+                </label>
+
+                <select name="status" id="status" required>
+
+                    {% if order.status == "PENDING" %}
+                        <option value="CONFIRMED">Confirmed</option>
+                        <option value="SHIPPED">Shipped</option>
+                        <option value="DELIVERED">Delivered</option>
+
+                    {% elif order.status == "CONFIRMED" %}
+                        <option value="SHIPPED">Shipped</option>
+                        <option value="DELIVERED">Delivered</option>
+
+                    {% elif order.status == "SHIPPED" %}
+                        <option value="DELIVERED">Delivered</option>
+                    {% endif %}
+
+                </select>
+
+                <br>
+
+                <button type="submit" class="primary-btn">
+                    Update Order Status
+                </button>
+
+            </form>
+
+        {% else %}
+
+            <p class="empty">
+                This order cannot be updated further.
+            </p>
+
+        {% endif %}
+
+        {% if order.status != "CANCELLED" and order.status != "DELIVERED" and order.status != "SHIPPED" %}
+
+            <form method="POST"
+                  action="{% url 'admin_cancel_order' order.id %}"
+                  onsubmit="return confirm('Are you sure you want to cancel this order? Stock will be restored and any successful mock payment will be marked as refunded.');">
+
+                {% csrf_token %}
+
+                <button type="submit" class="cancel-btn">
+                    Cancel Order
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Betageri | Tradition Woven Into Every Thread.
+</footer>
+
+</body>
+</html>

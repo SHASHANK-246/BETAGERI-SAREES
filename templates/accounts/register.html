@@ -1,0 +1,312 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Registration | Betageri</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Georgia, serif;
+            position: relative;
+            isolation: isolate;
+            background: transparent !important;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(
+                    rgba(35, 15, 18, 0.65),
+                    rgba(35, 15, 18, 0.78)
+                ),
+                url("{% static 'images/login-weaving-bg.png' %}");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .login-header {
+            width: 100%;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(55, 24, 29, 0.94);
+            border-bottom: 1px solid #c6a15b;
+        }
+
+        .login-logo {
+            color: #e5c783;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-decoration: none;
+        }
+
+        .login-header a:last-child {
+            color: #fffaf4;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .login-header a:last-child:hover {
+            color: #e5c783;
+        }
+
+        .register-wrapper {
+            min-height: calc(100vh - 125px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 45px 20px;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 550px;
+            padding: 40px;
+            background: #fffaf4;
+            border: 1px solid #c6a15b;
+            border-radius: 10px;
+            box-shadow: 0 18px 55px rgba(0, 0, 0, 0.4);
+        }
+
+        .register-brand {
+            text-align: center;
+            color: #b18b48;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .register-container h1 {
+            color: #722c35;
+            text-align: center;
+            font-size: 29px;
+            margin: 8px 0;
+        }
+
+        .register-container .subtitle {
+            text-align: center;
+            color: #76666a;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .register-field {
+            margin-bottom: 18px;
+        }
+
+        .register-container label {
+            display: block;
+            margin-bottom: 8px;
+            color: #44232a;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .register-container input,
+        .register-container select,
+        .register-container textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8c7ad;
+            border-radius: 5px;
+            background: #fff;
+            font-size: 14px;
+            font-family: Arial, sans-serif;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .register-container input:focus,
+        .register-container select:focus,
+        .register-container textarea:focus {
+            border-color: #722c35;
+            box-shadow: 0 0 0 3px rgba(114, 44, 53, 0.09);
+        }
+
+        .register-container .helptext {
+            display: block;
+            color: #806f70;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 6px;
+        }
+
+        .register-container ul {
+            color: #806f70;
+            font-size: 12px;
+            padding-left: 20px;
+            line-height: 1.6;
+        }
+
+        .register-container .form-error,
+        .register-container .errorlist {
+            color: #b00020;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .register-container button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            border: 1px solid #c6a15b;
+            border-radius: 5px;
+            background: #722c35;
+            color: #fffaf4;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: 0.2s;
+        }
+
+        .register-container button:hover {
+            background: #44232a;
+            color: #e5c783;
+        }
+
+        .register-login {
+            text-align: center;
+            margin-top: 25px;
+            color: #806f70;
+            font-size: 14px;
+        }
+
+        .register-login a {
+            color: #722c35;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .register-login a:hover {
+            color: #a9823d;
+            text-decoration: underline;
+        }
+
+        .register-footer {
+            text-align: center;
+            padding: 18px;
+            color: #e5c783;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 600px) {
+            .login-header {
+                padding: 17px 5%;
+            }
+
+            .login-logo {
+                font-size: 21px;
+            }
+
+            .register-wrapper {
+                padding: 30px 15px;
+            }
+
+            .register-container {
+                padding: 30px 22px;
+            }
+
+            .register-container h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="login-header">
+    <a href="/" class="login-logo">BETAGERI</a>
+    <a href="/">← Back to Home</a>
+</header>
+
+<main class="register-wrapper">
+
+    <div class="register-container">
+
+        <div class="register-brand">
+            THE HERITAGE OF INDIAN SAREES
+        </div>
+
+        <h1>Create Your Account</h1>
+
+        <p class="subtitle">
+            Join Betageri and discover beautiful sarees
+            directly from our weavers.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="register-field">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <span class="helptext">
+                            {{ field.help_text|safe }}
+                        </span>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <p class="form-error">{{ error }}</p>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            {% for error in form.non_field_errors %}
+                <p class="form-error">{{ error }}</p>
+            {% endfor %}
+
+            <button type="submit">
+                CREATE CUSTOMER ACCOUNT
+            </button>
+
+        </form>
+
+        <div class="register-login">
+            Already have an account?
+            <a href="{% url 'login' %}">Login here</a>
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="register-footer">
+    TRADITION WOVEN INTO EVERY THREAD
+</footer>
+
+</body>
+</html>

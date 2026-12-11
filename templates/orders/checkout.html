@@ -1,0 +1,425 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Betageri</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #fffaf4;
+            color: #44232a;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            background: #722c35;
+            color: #fffaf4;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #e5c783;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .navbar nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .navbar nav a {
+            font-size: 14px;
+        }
+
+        .navbar nav a:hover {
+            color: #e5c783;
+        }
+
+        .checkout-container {
+            max-width: 1150px;
+            margin: 55px auto;
+            padding: 0 25px;
+        }
+
+        .checkout-heading {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .eyebrow {
+            color: #b28a45;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        .checkout-heading h1 {
+            font-size: 37px;
+            font-weight: normal;
+            color: #722c35;
+            margin-bottom: 12px;
+        }
+
+        .checkout-heading > p:last-child {
+            color: #806d64;
+            font-size: 14px;
+        }
+
+        .checkout-layout {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .checkout-form-section,
+        .checkout-summary {
+            background: white;
+            border: 1px solid #eadfce;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(68, 35, 42, 0.05);
+        }
+
+        .checkout-form-section h2,
+        .checkout-summary h2 {
+            color: #722c35;
+            font-size: 23px;
+            font-weight: normal;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee4d8;
+        }
+
+        .checkout-field {
+            margin-bottom: 20px;
+        }
+
+        .checkout-field label {
+            display: block;
+            font-size: 14px;
+            color: #44232a;
+            margin-bottom: 8px;
+        }
+
+        .checkout-field input,
+        .checkout-field select,
+        .checkout-field textarea,
+        .form-control {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dfd1c1;
+            border-radius: 4px;
+            background: #fffdf9;
+            color: #44232a;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .checkout-field input:focus,
+        .checkout-field select:focus,
+        .checkout-field textarea:focus {
+            border-color: #a77c42;
+            box-shadow: 0 0 0 2px rgba(198, 161, 91, 0.12);
+        }
+
+        .checkout-field textarea {
+            min-height: 85px;
+            resize: vertical;
+        }
+
+        .form-error {
+            color: #b52e38;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .checkout-field ul.errorlist,
+        .errorlist {
+            color: #b52e38;
+            font-size: 13px;
+            margin: 7px 0;
+            list-style: none;
+        }
+
+        .checkout-form-section a {
+            color: #946b30;
+            text-decoration: underline;
+        }
+
+        .place-order-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+            background: #722c35;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .place-order-btn:hover {
+            background: #44232a;
+        }
+
+        .checkout-summary p {
+            color: #76645d;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .checkout-summary a {
+            display: block;
+            text-align: center;
+            color: #946b30;
+            border: 1px solid #c6a15b;
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 25px;
+            transition: 0.3s;
+        }
+
+        .checkout-summary a:hover {
+            background: #fff5e5;
+        }
+
+        .address-note {
+            background: #fff8ed;
+            border-left: 3px solid #c6a15b;
+            padding: 13px;
+            font-size: 13px;
+            color: #76645d;
+            margin-bottom: 22px;
+        }
+
+        footer {
+            background: #44232a;
+            color: #fffaf4;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 65px;
+        }
+
+        footer h2 {
+            color: #e5c783;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #e8d9c9;
+            font-size: 13px;
+        }
+
+        @media (max-width: 800px) {
+            .checkout-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .navbar nav {
+                gap: 15px;
+            }
+
+            .checkout-container {
+                margin: 35px auto;
+                padding: 0 15px;
+            }
+
+            .checkout-heading h1 {
+                font-size: 29px;
+            }
+
+            .checkout-form-section,
+            .checkout-summary {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">BETAGERI</a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'product_list' %}">Shop Sarees</a>
+        <a href="{% url 'cart_view' %}">My Cart</a>
+    </nav>
+</header>
+
+<main class="checkout-container">
+
+    <div class="checkout-heading">
+        <p class="eyebrow">ALMOST YOURS</p>
+        <h1>Complete Your Order</h1>
+        <p>Enter your delivery details below.</p>
+    </div>
+
+    <div class="checkout-layout">
+
+        <section class="checkout-form-section">
+
+            <h2>Delivery Information</h2>
+
+            <form method="POST" id="checkoutForm">
+                {% csrf_token %}
+
+                {% if addresses %}
+                    <div class="checkout-field">
+                        <label for="savedAddress">Choose a Saved Address</label>
+
+                        <select id="savedAddress" name="saved_address_id" class="form-control">
+                            <option value="">-- Select Delivery Address --</option>
+
+                            {% for address in addresses %}
+                                <option
+                                    value="{{ address.id }}"
+                                    data-name="{{ address.full_name }}"
+                                    data-phone="{{ address.phone_number }}"
+                                    data-address="{{ address.address_line }}"
+                                    data-landmark="{{ address.landmark }}"
+                                    data-city="{{ address.city }}"
+                                    data-state="{{ address.state }}"
+                                    data-pincode="{{ address.pincode }}"
+                                    {% if address.is_default %}selected{% endif %}
+                                >
+                                    {{ address.full_name }} - {{ address.city }}
+                                    {% if address.is_default %}(Default){% endif %}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                {% else %}
+                    <div class="address-note">
+                        No saved addresses found.
+                        <a href="{% url 'add_address' %}">Add an address</a>
+                        before placing your order.
+                    </div>
+                {% endif %}
+
+                {{ form.non_field_errors }}
+
+                {% for field in form %}
+                    <div class="checkout-field">
+                        <label for="{{ field.id_for_label }}">
+                            {{ field.label }}
+                        </label>
+
+                        {{ field }}
+
+                        {% for error in field.errors %}
+                            <p class="form-error">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+
+                <button type="submit" class="place-order-btn">
+                    Place Order
+                </button>
+
+            </form>
+
+        </section>
+
+        <aside class="checkout-summary">
+
+            <h2>Order Summary</h2>
+
+            <p>Items in your cart: {{ cart|length }}</p>
+
+            <p>
+                Your final amount will be calculated securely
+                when you place the order.
+            </p>
+
+            <a href="{% url 'cart_view' %}">
+                Back to Cart
+            </a>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<footer>
+    <h2>BETAGERI</h2>
+    <p>Tradition Woven Into Every Thread.</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const addressSelect = document.getElementById("savedAddress");
+
+    if (!addressSelect) return;
+
+    function fillAddressFields() {
+        const selected = addressSelect.options[addressSelect.selectedIndex];
+
+        if (!selected.value) return;
+
+        const fields = {
+            "id_full_name": selected.dataset.name,
+            "id_phone_number": selected.dataset.phone,
+            "id_address_line_1": selected.dataset.address,
+            "id_address_line_2": selected.dataset.landmark,
+            "id_city": selected.dataset.city,
+            "id_state": selected.dataset.state,
+            "id_pincode": selected.dataset.pincode
+        };
+
+        Object.entries(fields).forEach(function ([id, value]) {
+            const field = document.getElementById(id);
+
+            if (field) {
+                field.value = value || "";
+            }
+        });
+    }
+
+    addressSelect.addEventListener("change", fillAddressFields);
+
+    if (addressSelect.value) {
+        fillAddressFields();
+    }
+});
+</script>
+
+</body>
+</html>

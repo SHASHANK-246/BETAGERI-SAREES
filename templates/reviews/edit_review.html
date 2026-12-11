@@ -1,0 +1,249 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Review | Betageri</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #fffaf4;
+            color: #44232a;
+        }
+
+        .navbar {
+            background: #722c35;
+            padding: 20px 7%;
+        }
+
+        .logo {
+            color: #e5c783;
+            text-decoration: none;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .review-container {
+            max-width: 650px;
+            margin: 55px auto;
+            padding: 35px;
+            background: white;
+            border: 1px solid #eadfce;
+            border-radius: 9px;
+            box-shadow: 0 8px 25px rgba(68, 35, 42, 0.06);
+        }
+
+        .eyebrow {
+            color: #b18a48;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .review-container h1 {
+            color: #722c35;
+            font-size: 30px;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .product-name {
+            background: #fffaf4;
+            border-left: 4px solid #c6a15b;
+            padding: 16px;
+            margin: 20px 0;
+            color: #722c35;
+            font-size: 18px;
+        }
+
+        .review-description {
+            color: #806d64;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .review-container form p {
+            margin-bottom: 18px;
+        }
+
+        .review-container label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            color: #722c35;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .review-container input,
+        .review-container select,
+        .review-container textarea {
+            width: 100%;
+            padding: 13px;
+            margin-top: 5px;
+            border: 1px solid #d8c9b8;
+            border-radius: 4px;
+            background: #fffdf9;
+            color: #44232a;
+            font-family: Georgia, serif;
+            font-size: 14px;
+        }
+
+        .review-container textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .review-container input:focus,
+        .review-container select:focus,
+        .review-container textarea:focus {
+            outline: none;
+            border-color: #c6a15b;
+        }
+
+        .errorlist {
+            list-style: none;
+            color: #b13b35;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .review-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .review-container button,
+        .cancel-btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 4px;
+            font-family: Georgia, serif;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .review-container button {
+            background: #722c35;
+            color: white;
+            border: none;
+        }
+
+        .review-container button:hover {
+            background: #44232a;
+        }
+
+        .cancel-btn {
+            background: white;
+            color: #722c35;
+            border: 1px solid #c6a15b;
+        }
+
+        .cancel-btn:hover {
+            background: #fff5e5;
+        }
+
+        footer {
+            background: #44232a;
+            color: #fffaf4;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 65px;
+        }
+
+        footer h2 {
+            color: #e5c783;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #e8d9c9;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .review-container {
+                margin: 30px 14px;
+                padding: 24px 18px;
+            }
+
+            .review-container h1 {
+                font-size: 25px;
+            }
+
+            .review-actions {
+                flex-direction: column;
+            }
+
+            .review-container button,
+            .cancel-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">BETAGERI</a>
+</header>
+
+<main class="review-container">
+
+    <p class="eyebrow">CUSTOMER EXPERIENCE</p>
+
+    <h1>Edit Your Review</h1>
+
+    <h3 class="product-name">{{ product.name }}</h3>
+
+    <p class="review-description">
+        Update your experience with this saree.
+        Your feedback helps other customers.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="review-actions">
+
+            <button type="submit">
+                Update Review
+            </button>
+
+            <a href="{% url 'product_detail' product.id %}"
+               class="cancel-btn">
+                Cancel
+            </a>
+
+        </div>
+    </form>
+
+</main>
+
+<footer>
+    <h2>BETAGERI</h2>
+    <p>Tradition Woven Into Every Thread.</p>
+</footer>
+
+</body>
+</html>

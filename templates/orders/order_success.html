@@ -1,0 +1,316 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Successful | Betageri</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #fffaf4;
+            color: #44232a;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            background: #722c35;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #e5c783;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .navbar nav a {
+            color: #fffaf4;
+            font-size: 14px;
+            margin-left: 25px;
+        }
+
+        .navbar nav a:hover {
+            color: #e5c783;
+        }
+
+        .success-container {
+            max-width: 650px;
+            margin: 65px auto;
+            padding: 0 20px;
+        }
+
+        .success-card {
+            background: white;
+            border: 1px solid #eadfce;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(68, 35, 42, 0.07);
+        }
+
+        .success-icon {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #e8f1e5;
+            color: #527a48;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 22px;
+        }
+
+        .success-card h1 {
+            color: #722c35;
+            font-size: 30px;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .success-message {
+            color: #76645d;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .order-info {
+            background: #fffaf4;
+            border: 1px solid #eee2d2;
+            border-radius: 6px;
+            padding: 22px;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .order-info h2 {
+            color: #722c35;
+            font-size: 20px;
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee4d8;
+            font-size: 14px;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-row span {
+            color: #806d64;
+        }
+
+        .info-row strong {
+            color: #44232a;
+            text-align: right;
+        }
+
+        .delivery-box {
+            background: #fffaf4;
+            border: 1px solid #eee2d2;
+            padding: 20px;
+            border-radius: 6px;
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .delivery-box h3 {
+            color: #722c35;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .delivery-box p {
+            color: #76645d;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .success-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .success-btn {
+            display: inline-block;
+            background: #722c35;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .success-btn:hover {
+            background: #44232a;
+        }
+
+        .secondary-btn {
+            background: white;
+            color: #722c35;
+            border: 1px solid #c6a15b;
+        }
+
+        .secondary-btn:hover {
+            background: #fff5e5;
+            color: #722c35;
+        }
+
+        footer {
+            background: #44232a;
+            color: #fffaf4;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 65px;
+        }
+
+        footer h2 {
+            color: #e5c783;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #e8d9c9;
+            font-size: 13px;
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .success-container {
+                margin: 35px auto;
+            }
+
+            .success-card {
+                padding: 22px 16px;
+            }
+
+            .success-card h1 {
+                font-size: 25px;
+            }
+
+            .info-row {
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">BETAGERI</a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'product_list' %}">Shop Sarees</a>
+    </nav>
+</header>
+
+<main class="success-container">
+
+    <section class="success-card">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Thank You for Your Order!</h1>
+
+        <p class="success-message">
+            Your order has been placed successfully.
+            Thank you for choosing Betageri.
+        </p>
+
+        <div class="order-info">
+
+            <h2>Order Details</h2>
+
+            <div class="info-row">
+                <span>Order Number</span>
+                <strong>#{{ order.id }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Customer</span>
+                <strong>{{ order.full_name }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Total Amount</span>
+                <strong>₹{{ order.total_amount }}</strong>
+            </div>
+
+            <div class="info-row">
+                <span>Order Status</span>
+                <strong>{{ order.get_status_display }}</strong>
+            </div>
+
+        </div>
+
+        <div class="delivery-box">
+
+            <h3>Delivery Address</h3>
+
+            <p>{{ order.full_name }}</p>
+            <p>{{ order.address_line_1 }}</p>
+
+            {% if order.address_line_2 %}
+                <p>{{ order.address_line_2 }}</p>
+            {% endif %}
+
+            <p>{{ order.city }}, {{ order.state }}</p>
+            <p>PIN: {{ order.pincode }}</p>
+
+        </div>
+
+        <div class="success-actions">
+
+            <a href="{% url 'product_list' %}" class="success-btn">
+                Continue Shopping
+            </a>
+
+            <a href="{% url 'order_history' %}" class="success-btn secondary-btn">
+                My Orders
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <h2>BETAGERI</h2>
+    <p>Tradition Woven Into Every Thread.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,320 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Betageri</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf4;
+            color: #44232a;
+        }
+
+        header {
+            background: linear-gradient(120deg, #44232a, #722c35);
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(68, 35, 42, 0.15);
+        }
+
+        header h1 {
+            font-size: 24px;
+            letter-spacing: 1px;
+        }
+
+        header nav {
+            display: flex;
+            gap: 22px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        header a:hover {
+            color: #e5c783;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #722c35, #44232a);
+            color: white;
+            padding: 35px;
+            border-radius: 14px;
+            margin-bottom: 35px;
+            box-shadow: 0 8px 22px rgba(68, 35, 42, 0.12);
+        }
+
+        .welcome h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .welcome p {
+            color: #f4e5dc;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            margin: 35px 0 18px;
+            font-size: 21px;
+            color: #722c35;
+            padding-left: 12px;
+            border-left: 4px solid #c6a15b;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #eadbd5;
+            box-shadow: 0 5px 16px rgba(68, 35, 42, 0.06);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 9px 22px rgba(68, 35, 42, 0.12);
+        }
+
+        .card h3 {
+            font-size: 14px;
+            color: #765b5b;
+            margin-bottom: 16px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #722c35;
+            overflow-wrap: anywhere;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 38px;
+        }
+
+        .action-btn {
+            background: #722c35;
+            color: white;
+            padding: 14px 23px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.25s;
+        }
+
+        .action-btn:hover {
+            background: #44232a;
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 55px;
+            color: #765b5b;
+            border-top: 1px solid #eadbd5;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: none;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: Arial, sans-serif;
+        }
+
+        .logout-btn:hover {
+            color: #e5c783;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 20px;
+            }
+
+            .welcome {
+                padding: 25px;
+            }
+
+            .welcome h2 {
+                font-size: 23px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>BETAGERI | Administration</h1>
+
+    <nav>
+        <a href="/admin/">Django Admin</a>
+        <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Logout</button>
+        </form>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>Welcome, {{ request.user.username }}!</h2>
+        <p>Manage your Betageri saree marketplace from one place.</p>
+    </section>
+
+    <h2 class="section-title">Customer & Seller Overview</h2>
+
+    <div class="dashboard-grid">
+
+        <div class="card">
+            <h3>Total Customers</h3>
+            <div class="number">{{ total_customers }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Total Sellers</h3>
+            <div class="number">{{ total_sellers }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Verified Sellers</h3>
+            <div class="number">{{ verified_sellers }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Rejected Sellers</h3>
+            <div class="number">{{ rejected_sellers }}</div>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Product Overview</h2>
+
+    <div class="dashboard-grid">
+
+        <div class="card">
+            <h3>Total Products</h3>
+            <div class="number">{{ total_products }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Active Products</h3>
+            <div class="number">{{ active_products }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Draft Products</h3>
+            <div class="number">{{ draft_products }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Out of Stock</h3>
+            <div class="number">{{ out_of_stock_products }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Archived Products</h3>
+            <div class="number">{{ archived_products }}</div>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Order Overview</h2>
+
+    <div class="dashboard-grid">
+
+        <div class="card">
+            <h3>Total Orders</h3>
+            <div class="number">{{ total_orders }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Total Order Revenue (excluding cancelled)</h3>
+            <div class="number">₹{{ total_revenue|floatformat:2 }}</div>
+        </div>
+
+    </div>
+
+    <div class="actions">
+
+        <a href="{% url 'seller_verification_list' %}" class="action-btn">
+            Manage Sellers
+        </a>
+
+        <a href="{% url 'admin_product_list' %}" class="action-btn">
+            Manage Products
+        </a>
+
+        <a href="{% url 'admin_order_list' %}" class="action-btn">
+            Manage Orders
+        </a>
+
+        <a href="{% url 'customer_list' %}" class="action-btn">
+            Manage Customers
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 Betageri | Tradition Woven Into Every Thread.
+</footer>
+
+</body>
+</html>

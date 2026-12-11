@@ -1,0 +1,270 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | BETAGERI</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #fffaf4;
+            font-family: Georgia, serif;
+            color: #44232a;
+        }
+
+        .navbar {
+            min-height: 75px;
+            padding: 15px 7%;
+            background: #44232a;
+            border-bottom: 2px solid #c5a15a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #e6c987;
+            text-decoration: none;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 22px;
+        }
+
+        nav a {
+            color: #fffaf4;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        nav a:hover {
+            color: #e6c987;
+        }
+
+        .profile-container {
+            width: 90%;
+            max-width: 650px;
+            margin: 55px auto;
+            padding: 38px;
+            background: white;
+            border: 1px solid #e5d6c4;
+            border-radius: 12px;
+            box-shadow: 0 8px 28px rgba(68, 35, 42, 0.09);
+        }
+
+        .brand-label {
+            color: #b18b48;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .profile-container h1 {
+            color: #722c35;
+            font-size: 29px;
+            margin: 0 0 10px;
+        }
+
+        .subtitle {
+            color: #806b5c;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 28px;
+        }
+
+        .message {
+            padding: 12px 15px;
+            margin-bottom: 18px;
+            border-radius: 6px;
+            background: #f4eee1;
+            border-left: 4px solid #c5a15a;
+            color: #44232a;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 21px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #44232a;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8c5c0;
+            border-radius: 6px;
+            background: #fffdf9;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #722c35;
+            box-shadow: 0 0 0 3px rgba(114, 44, 53, 0.08);
+        }
+
+        .errorlist {
+            color: #b00020;
+            font-size: 13px;
+            margin-top: 6px;
+            padding-left: 18px;
+        }
+
+        .form-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 28px;
+        }
+
+        .save-btn {
+            background: #722c35;
+            color: white;
+            border: 1px solid #c5a15a;
+            padding: 13px 27px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .save-btn:hover {
+            background: #44232a;
+            color: #e6c987;
+        }
+
+        .back-link {
+            color: #722c35;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            color: #b18b48;
+        }
+
+        @media(max-width: 650px) {
+            .navbar {
+                justify-content: center;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 14px;
+            }
+
+            .profile-container {
+                margin: 30px auto;
+                padding: 25px 20px;
+            }
+
+            .profile-container h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">BETAGERI</a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'product_list' %}">Shop Sarees</a>
+        <a href="{% url 'customer_dashboard' %}">My Account</a>
+        <a href="{% url 'address_list' %}">My Addresses</a>
+    </nav>
+</header>
+
+<main class="profile-container">
+
+    <div class="brand-label">BETAGERI CUSTOMER ACCOUNT</div>
+
+    <h1>My Profile</h1>
+
+    <p class="subtitle">
+        Manage your personal information and keep your account details up to date.
+    </p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-group">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.errors %}
+                    <div class="errorlist">
+                        {{ field.errors }}
+                    </div>
+                {% endif %}
+
+            </div>
+        {% endfor %}
+
+        <div class="form-actions">
+
+            <button type="submit" class="save-btn">
+                Save Changes
+            </button>
+
+            <a href="{% url 'customer_dashboard' %}" class="back-link">
+                Cancel
+            </a>
+
+        </div>
+    </form>
+
+</main>
+
+</body>
+</html>

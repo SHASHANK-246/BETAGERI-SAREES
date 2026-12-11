@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Customers | Betageri</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fffaf4;
+            color: #44232a;
+        }
+
+        header {
+            background: linear-gradient(120deg, #44232a, #722c35);
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 4px 15px rgba(68, 35, 42, 0.15);
+        }
+
+        header h2 {
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        header span {
+            color: #e5c783;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #722c35;
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #722c35;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #44232a;
+        }
+
+        .summary {
+            background: white;
+            border: 1px solid #eadbd5;
+            border-left: 5px solid #c6a15b;
+            border-radius: 10px;
+            padding: 22px 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 13px rgba(68, 35, 42, 0.05);
+        }
+
+        .summary p {
+            margin: 0;
+            color: #765b5b;
+            font-weight: bold;
+        }
+
+        .summary strong {
+            color: #722c35;
+            font-size: 25px;
+            margin-left: 8px;
+        }
+
+        .customer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .customer-card {
+            background: white;
+            padding: 25px;
+            border: 1px solid #eadbd5;
+            border-radius: 12px;
+            box-shadow: 0 5px 16px rgba(68, 35, 42, 0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .customer-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 22px rgba(68, 35, 42, 0.10);
+        }
+
+        .customer-card h3 {
+            color: #722c35;
+            font-size: 19px;
+            margin: 0 0 18px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid #eadbd5;
+            overflow-wrap: anywhere;
+        }
+
+        .customer-card p {
+            color: #765b5b;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 12px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .customer-card strong {
+            color: #44232a;
+        }
+
+        .empty {
+            background: white;
+            border: 1px solid #eadbd5;
+            border-radius: 10px;
+            padding: 35px;
+            text-align: center;
+            color: #80666a;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 45px;
+            border-top: 1px solid #eadbd5;
+            color: #80666a;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                margin-top: 25px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>BETAGERI</h2>
+    <span>Admin Panel</span>
+</header>
+
+<main class="container">
+
+    <div class="top-section">
+        <h1>Manage Customers</h1>
+
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="summary">
+        <p>
+            Total Customers:
+            <strong>{{ customers.count }}</strong>
+        </p>
+    </div>
+
+    <div class="customer-grid">
+
+        {% for customer in customers %}
+
+            <div class="customer-card">
+
+                <h3>{{ customer.username }}</h3>
+
+                <p>
+                    <strong>Name:</strong>
+                    {{ customer.get_full_name|default:"Not provided" }}
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    {{ customer.email }}
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    {{ customer.phone_number|default:"Not provided" }}
+                </p>
+
+                <p>
+                    <strong>Joined:</strong>
+                    {{ customer.date_joined|date:"d M Y" }}
+                </p>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty">
+                No customers registered yet.
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 Betageri | Tradition Woven Into Every Thread.
+</footer>
+
+</body>
+</html>

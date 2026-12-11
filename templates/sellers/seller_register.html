@@ -1,0 +1,240 @@
+    
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Registration | Betageri</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Georgia, serif;
+            background: linear-gradient(
+                rgba(55, 20, 27, 0.88),
+                rgba(55, 20, 27, 0.92)
+            ),
+            linear-gradient(135deg, #722c35, #44232a);
+            color: #44232a;
+        }
+
+        .seller-navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 7%;
+            background: #44232a;
+            border-bottom: 2px solid #c5a15a;
+        }
+
+        .seller-logo {
+            color: #e6c987;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+
+        .seller-navbar a:last-child {
+            color: #fffaf4;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .seller-navbar a:last-child:hover {
+            color: #e6c987;
+        }
+
+        .seller-wrapper {
+            padding: 45px 15px;
+        }
+
+        .seller-card {
+            max-width: 650px;
+            margin: auto;
+            padding: 40px 45px;
+            background: #fffaf4;
+            border: 1px solid #d5b879;
+            border-radius: 12px;
+            box-shadow: 0 15px 45px rgba(0,0,0,.3);
+        }
+
+        .seller-card h1 {
+            text-align: center;
+            color: #722c35;
+            font-size: 30px;
+            margin: 0 0 12px;
+        }
+
+        .seller-subtitle {
+            text-align: center;
+            color: #806b5c;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .gold-line {
+            width: 75px;
+            height: 3px;
+            background: #c5a15a;
+            margin: 18px auto 25px;
+        }
+
+        form p {
+            margin-bottom: 18px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #44232a;
+            font-weight: bold;
+        }
+
+        form input,
+        form textarea,
+        form select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d8c8ad;
+            border-radius: 6px;
+            background: #fff;
+            color: #44232a;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+        }
+
+        form input:focus,
+        form textarea:focus,
+        form select:focus {
+            outline: none;
+            border-color: #a9823d;
+            box-shadow: 0 0 5px rgba(169,130,61,.3);
+        }
+
+        form .helptext {
+            display: block;
+            color: #806b5c;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        form ul {
+            color: #806b5c;
+            font-size: 12px;
+            padding-left: 20px;
+        }
+
+        .errorlist {
+            color: #b00020;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .seller-button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #722c35;
+            color: #fffaf4;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .seller-button:hover {
+            background: #c5a15a;
+            color: #44232a;
+        }
+
+        .seller-login {
+            text-align: center;
+            margin-top: 25px;
+            color: #806b5c;
+        }
+
+        .seller-login a {
+            color: #722c35;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .seller-login a:hover {
+            text-decoration: underline;
+        }
+
+        .seller-footer {
+            text-align: center;
+            color: #e6c987;
+            padding: 20px;
+            letter-spacing: 1px;
+        }
+
+        @media(max-width: 600px) {
+            .seller-card {
+                padding: 30px 22px;
+            }
+
+            .seller-card h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="seller-navbar">
+    <a href="/" class="seller-logo">BETAGERI</a>
+    <a href="/">Home</a>
+</header>
+
+<div class="seller-wrapper">
+
+    <div class="seller-card">
+
+        <h1>Create Your Account</h1>
+
+        <div class="gold-line"></div>
+
+        <p class="seller-subtitle">
+            Join Betageri and discover beautiful sarees
+            directly from our weavers across India.
+        </p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="seller-button">
+                Create Customer Account
+            </button>
+        </form>
+
+        <div class="seller-login">
+            Already have an account?
+            <a href="{% url 'login' %}">Login here</a>
+        </div>
+
+    </div>
+
+</div>
+
+<footer class="seller-footer">
+    BETAGERI — Tradition Woven Into Every Thread.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Products | Betageri</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fffaf4;
+            color: #44232a;
+        }
+
+        .navbar {
+            background: #44232a;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            color: #e5c783;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            border: 1px solid #c6a15b;
+            padding: 9px 16px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            background: #c6a15b;
+            color: #44232a;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            color: #722c35;
+            font-size: 30px;
+        }
+
+        .heading p {
+            color: #887d75;
+            margin-top: 8px;
+        }
+
+        .add-btn{
+            display: inline-block;
+            background: #722c35;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .logout-btn{
+            display: inline-block;
+            background: #722c35;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .add-btn:hover {
+            background: #44232a;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #eee3d5;
+            border-radius: 13px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(68,35,42,0.06);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 9px 22px rgba(68,35,42,0.12);
+        }
+
+        .image-container {
+            width: 100%;
+            height: 290px;
+            background: #f5eee6;
+            overflow: hidden;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .product-details {
+            padding: 20px;
+        }
+
+        .product-details h2 {
+            color: #722c35;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: #806f68;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .price {
+            color: #722c35;
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .info {
+            font-size: 14px;
+            color: #806f68;
+            margin-bottom: 9px;
+        }
+
+        .info strong {
+            color: #44232a;
+        }
+
+        .status {
+            display: inline-block;
+            background: #f5e8ed;
+            color: #722c35;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 7px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            background: #722c35;
+            color: white;
+            border: none;
+        }
+
+        .edit-btn:hover {
+            background: #44232a;
+        }
+
+        .product-actions form {
+            flex: 1;
+            display: flex;
+        }
+
+        .delete-btn {
+            width: 100%;
+            background: #fff0f0;
+            color: #c62828;
+            border: 1px solid #e5b4b4;
+        }
+
+        .delete-btn:hover {
+            background: #c62828;
+            color: white;
+        }
+
+        .empty {
+            background: white;
+            border: 1px solid #eee3d5;
+            padding: 55px 20px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(68,35,42,0.05);
+        }
+
+        .empty h2 {
+            color: #722c35;
+            margin-bottom: 12px;
+        }
+
+        .empty p {
+            color: #887d75;
+            margin-bottom: 22px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #887d75;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 17px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .brand {
+                font-size: 21px;
+            }
+
+            .container {
+                margin-top: 30px;
+            }
+
+            .heading h1 {
+                font-size: 25px;
+            }
+
+            .image-container {
+                height: 260px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="brand">BETAGERI</div>
+
+        <div class="nav-links">
+            <a href="{% url 'seller_dashboard' %}">Dashboard</a>
+            <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="heading">
+            <div>
+                <h1>My Saree Collection</h1>
+                <p>Manage and view all your uploaded sarees.</p>
+            </div>
+
+            <a href="{% url 'seller_add_product' %}" class="add-btn">
+                + Add New Saree
+            </a>
+        </section>
+
+        {% if products %}
+
+            <section class="products">
+
+                {% for product in products %}
+
+                    <article class="product-card">
+
+                        {% if product.cover_image %}
+                            <div class="image-container">
+                                <img src="{{ product.cover_image.url }}"
+                                     alt="{{ product.name }}">
+                            </div>
+                        {% endif %}
+
+                        <div class="product-details">
+
+                            <h2>{{ product.name }}</h2>
+
+                            <p class="description">
+                                {{ product.description }}
+                            </p>
+
+                            <p class="price">
+                                ₹{{ product.price }}
+                            </p>
+
+                            <p class="info">
+                                <strong>Fabric:</strong>
+                                {{ product.get_fabric_display }}
+                            </p>
+
+                            <p class="info">
+                                <strong>Colour:</strong>
+                                {{ product.colour }}
+                            </p>
+
+                            <p class="info">
+                                <strong>Stock:</strong>
+                                {{ product.stock }}
+                            </p>
+
+                            <span class="status">
+                                {{ product.get_status_display }}
+                            </span>
+
+                            <div class="product-actions">
+
+                                <a href="{% url 'seller_edit_product' product.id %}"
+                                   class="edit-btn">
+                                    Edit Saree
+                                </a>
+
+                                <form method="POST"
+                                      action="{% url 'seller_delete_product' product.id %}"
+                                      onsubmit="return confirm('Are you sure you want to delete this saree?');">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit" class="delete-btn">
+                                        Delete Saree
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </section>
+
+        {% else %}
+
+            <section class="empty">
+                <h2>No Sarees Added Yet!</h2>
+                <p>Start building your saree collection today.</p>
+
+                <a href="{% url 'seller_add_product' %}" class="add-btn">
+                    Add Your First Saree
+                </a>
+            </section>
+
+        {% endif %}
+
+    </main>
+
+    <footer class="footer">
+        © 2026 Betageri | Tradition Woven Into Every Thread.
+    </footer>
+
+</body>
+</html>

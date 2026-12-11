@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders | Betageri</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fffaf4;
+            color: #44232a;
+        }
+
+        header {
+            background: linear-gradient(120deg, #44232a, #722c35);
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 4px 15px rgba(68, 35, 42, 0.15);
+        }
+
+        header h2 {
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        header span {
+            color: #e5c783;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #722c35;
+            font-size: 28px;
+            margin: 0;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #722c35;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #44232a;
+        }
+
+        .summary {
+            background: white;
+            border: 1px solid #eadbd5;
+            border-left: 5px solid #c6a15b;
+            border-radius: 10px;
+            padding: 22px 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 13px rgba(68, 35, 42, 0.05);
+        }
+
+        .summary p {
+            margin: 0;
+            color: #765b5b;
+            font-weight: bold;
+        }
+
+        .summary strong {
+            color: #722c35;
+            font-size: 25px;
+            margin-left: 8px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 25px;
+            margin: 18px 0;
+            border: 1px solid #eadbd5;
+            border-radius: 12px;
+            box-shadow: 0 5px 16px rgba(68, 35, 42, 0.06);
+            transition: 0.2s;
+        }
+
+        .order-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 22px rgba(68, 35, 42, 0.10);
+        }
+
+        .order-card h3 {
+            color: #722c35;
+            margin: 0 0 18px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid #eadbd5;
+            font-size: 19px;
+        }
+
+        .order-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .detail-box {
+            background: #fffaf4;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #f0e4dc;
+            min-width: 0;
+        }
+
+        .detail-box strong {
+            display: block;
+            color: #80666a;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .detail-box span {
+            color: #44232a;
+            font-weight: bold;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            background: #f5e8df;
+            color: #722c35 !important;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px !important;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            border: 1px solid #eadbd5;
+            border-radius: 10px;
+            text-align: center;
+            color: #80666a;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 45px;
+            border-top: 1px solid #eadbd5;
+            color: #80666a;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                margin-top: 25px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .order-card {
+                padding: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>BETAGERI</h2>
+    <span>Admin Panel</span>
+</header>
+
+<main class="container">
+
+    <div class="top-section">
+        <h1>Manage Customer Orders</h1>
+
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">
+            ← Back to Dashboard
+        </a>
+    </div>
+
+    <div class="summary">
+        <p>
+            Total Orders:
+            <strong>{{ orders.count }}</strong>
+        </p>
+    </div>
+
+    {% for order in orders %}
+
+        <div class="order-card">
+
+            <h3>Order #{{ order.id }}</h3>
+
+            <div class="order-details">
+
+                <div class="detail-box">
+                    <strong>Customer</strong>
+                    <span>{{ order.full_name }}</span>
+                </div>
+
+                <div class="detail-box">
+                    <strong>Email</strong>
+                    <span>{{ order.email }}</span>
+                </div>
+
+                <div class="detail-box">
+                    <strong>Phone</strong>
+                    <span>{{ order.phone_number }}</span>
+                </div>
+
+                <div class="detail-box">
+                    <strong>Total Amount</strong>
+                    <span>₹{{ order.total_amount }}</span>
+                </div>
+
+                <div class="detail-box">
+                    <strong>Order Status</strong>
+                    <span class="status">
+                        {{ order.get_status_display }}
+                    </span>
+                </div>
+
+                <div class="detail-box">
+                    <strong>Order Date</strong>
+                    <span>
+                        {{ order.created_at|date:"d M Y, h:i A" }}
+                    </span>
+                </div>
+
+            </div>
+
+            <a href="{% url 'admin_order_detail' order.id %}" class="back-btn">
+                View Order Details →
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty">
+            No orders found.
+        </div>
+
+    {% endfor %}
+
+</main>
+
+<footer>
+    © 2026 Betageri | Tradition Woven Into Every Thread.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Products | Betageri</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fffaf4;
+            color: #44232a;
+        }
+
+        header {
+            background: linear-gradient(120deg, #44232a, #722c35);
+            color: white;
+            padding: 22px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 4px 15px rgba(68, 35, 42, 0.15);
+        }
+
+        header h2 {
+            margin: 0;
+            letter-spacing: 2px;
+        }
+
+        header span {
+            color: #e5c783;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: #722c35;
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .back-btn {
+            background: #722c35;
+            color: white;
+            padding: 12px 19px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #44232a;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 16px;
+            margin: 25px 0 35px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 11px;
+            border: 1px solid #eadbd5;
+            box-shadow: 0 4px 13px rgba(68, 35, 42, 0.06);
+            transition: 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .stat-card h3 {
+            color: #80666a;
+            font-size: 13px;
+            margin: 0 0 14px;
+        }
+
+        .stat-card p {
+            color: #722c35;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .table-wrapper {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #eadbd5;
+            overflow-x: auto;
+            box-shadow: 0 5px 18px rgba(68, 35, 42, 0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        th, td {
+            padding: 17px 14px;
+            text-align: left;
+            border-bottom: 1px solid #eadbd5;
+            vertical-align: middle;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f5e8df;
+            color: #722c35;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        tbody tr:hover {
+            background: #fffaf4;
+        }
+
+        .product-image {
+            width: 65px;
+            height: 78px;
+            object-fit: cover;
+            border-radius: 7px;
+            border: 1px solid #eadbd5;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: #f5e8df;
+            color: #722c35;
+            font-size: 12px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        select {
+            width: 100%;
+            max-width: 160px;
+            padding: 9px;
+            border: 1px solid #d9c5bd;
+            border-radius: 6px;
+            background: white;
+            color: #44232a;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: #722c35;
+        }
+
+        .update-btn {
+            background: #722c35;
+            color: white;
+            padding: 9px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 8px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .update-btn:hover {
+            background: #44232a;
+        }
+
+        .approval-form,
+        .status-form {
+            min-width: 150px;
+        }
+
+        .approval-text {
+            display: inline-block;
+            margin-bottom: 8px;
+            color: #722c35;
+            font-size: 13px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px;
+            color: #80666a;
+            font-size: 15px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 45px;
+            border-top: 1px solid #eadbd5;
+            color: #80666a;
+            font-size: 13px;
+        }
+
+        @media(max-width: 600px) {
+            .container {
+                margin-top: 25px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .top-section {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>BETAGERI</h2>
+    <span>Admin Panel</span>
+</header>
+
+<div class="container">
+
+    <div class="top-section">
+        <h1>Manage Products</h1>
+
+        <a href="{% url 'admin_dashboard' %}" class="back-btn">
+            ← Admin Dashboard
+        </a>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Total Products</h3>
+            <p>{{ total_products }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Draft Products</h3>
+            <p>{{ draft_products }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Active Products</h3>
+            <p>{{ active_products }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Out of Stock</h3>
+            <p>{{ out_of_stock_products }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Archived Products</h3>
+            <p>{{ archived_products }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending Review</h3>
+            <p>{{ pending_products }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Rejected Products</h3>
+            <p>{{ rejected_products }}</p>
+        </div>
+
+    </div>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Image</th>
+                    <th>Product</th>
+                    <th>Seller</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Approval Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for product in products %}
+
+                <tr>
+                    <td>
+                        {% if product.cover_image %}
+                            <img src="{{ product.cover_image.url }}"
+                                 class="product-image"
+                                 alt="{{ product.name }}">
+                        {% else %}
+                            No Image
+                        {% endif %}
+                    </td>
+
+                    <td>{{ product.name }}</td>
+                    <td>{{ product.seller.store_name }}</td>
+                    <td>{{ product.category.name }}</td>
+                    <td>₹{{ product.price }}</td>
+                    <td>{{ product.stock }}</td>
+
+                    <td>
+                        <span class="status">
+                            {{ product.get_status_display }}
+                        </span>
+
+                        <form method="POST"
+                              action="{% url 'admin_update_product_status' product.id %}"
+                              class="status-form">
+
+                            {% csrf_token %}
+
+                            <select name="status">
+                                {% for value, label in product.Status.choices %}
+                                    <option value="{{ value }}"
+                                        {% if product.status == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+
+                            <br>
+
+                            <button type="submit" class="update-btn">
+                                Update Status
+                            </button>
+                        </form>
+                    </td>
+
+                    <td>
+                        <strong class="approval-text">
+                            {{ product.get_approval_status_display }}
+                        </strong>
+
+                        <form method="POST"
+                              action="{% url 'admin_update_product_approval' product.id %}"
+                              class="approval-form">
+
+                            {% csrf_token %}
+
+                            <select name="approval_status">
+                                {% for value, label in product.ApprovalStatus.choices %}
+                                    <option value="{{ value }}"
+                                        {% if product.approval_status == value %}selected{% endif %}>
+                                        {{ label }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+
+                            <br>
+
+                            <button type="submit" class="update-btn">
+                                Update Approval
+                            </button>
+                        </form>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8" class="empty">
+                        No products found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Betageri | Tradition Woven Into Every Thread.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,319 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Betageri</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Georgia, serif;
+            position: relative;
+            isolation: isolate;
+            background: transparent !important;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(
+                    rgba(35, 15, 18, 0.60),
+                    rgba(35, 15, 18, 0.75)
+                ),
+                url("{% static 'images/login-weaving-bg.png' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .login-header {
+            width: 100%;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: rgba(55, 24, 29, 0.92);
+            border-bottom: 1px solid #c6a15b;
+        }
+
+        .login-logo {
+            color: #e5c783;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-decoration: none;
+        }
+
+        .login-header a:last-child {
+            color: #fffaf4;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .login-header a:last-child:hover {
+            color: #e5c783;
+        }
+
+        .login-wrapper {
+            min-height: calc(100vh - 75px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 440px;
+            padding: 42px 38px;
+            background: rgba(255, 250, 244, 0.98);
+            border: 1px solid #c6a15b;
+            border-radius: 9px;
+            box-shadow: 0 18px 55px rgba(0, 0, 0, 0.4);
+        }
+
+        .login-brand {
+            text-align: center;
+            color: #b18b48;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .login-container h1 {
+            color: #722c35;
+            text-align: center;
+            font-size: 32px;
+            margin: 8px 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #76666a;
+            font-size: 14px;
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        .login-container label {
+            display: block;
+            margin: 18px 0 8px;
+            color: #44232a;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .login-container input[type="text"],
+        .login-container input[type="password"] {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d8c7ad;
+            border-radius: 5px;
+            background: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .login-container input:focus {
+            border-color: #722c35;
+            box-shadow: 0 0 0 3px rgba(114, 44, 53, 0.10);
+        }
+
+        .forgot-password {
+            text-align: right;
+            margin-top: 12px;
+        }
+
+        .forgot-password a {
+            color: #722c35;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .forgot-password a:hover {
+            color: #a87943;
+            text-decoration: underline;
+        }
+
+        .login-container button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            border: 1px solid #c6a15b;
+            border-radius: 5px;
+            background: #722c35;
+            color: #fffaf4;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .login-container button:hover {
+            background: #44232a;
+            color: #e5c783;
+        }
+
+        .error-message {
+            color: #a00020;
+            background: #fff0f0;
+            border: 1px solid #efcaca;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 13px;
+            text-align: center;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .register-section {
+            text-align: center;
+            margin-top: 22px;
+            color: #76666a;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .register-section a {
+            color: #722c35;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .register-section a:hover {
+            color: #a87943;
+            text-decoration: underline;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #806f70;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 600px) {
+            .login-header {
+                padding: 17px 5%;
+            }
+
+            .login-logo {
+                font-size: 21px;
+            }
+
+            .login-container {
+                padding: 32px 24px;
+            }
+
+            .login-container h1 {
+                font-size: 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="login-header">
+    <a href="/" class="login-logo">BETAGERI</a>
+    <a href="/">← Back to Home</a>
+</header>
+
+<main class="login-wrapper">
+
+    <div class="login-container">
+
+        <div class="login-brand">
+            THE HERITAGE OF INDIAN SAREES
+        </div>
+
+        <h1>Welcome Back</h1>
+
+        <p class="subtitle">
+            Login to your Betageri account
+        </p>
+
+        {% if form.errors %}
+            <div class="error-message">
+                Invalid username or password. Please try again.
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="id_username">Username</label>
+            <input
+                type="text"
+                name="username"
+                id="id_username"
+                placeholder="Enter your username"
+                required
+                autofocus
+            >
+
+            <label for="id_password">Password</label>
+            <input
+                type="password"
+                name="password"
+                id="id_password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <div class="forgot-password">
+                <a href="{% url 'password_reset' %}">
+                    Forgot Password?
+                </a>
+            </div>
+
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <button type="submit">
+                LOGIN TO BETAGERI
+            </button>
+        </form>
+
+        <div class="register-section">
+            New to Betageri?<br>
+            <a href="{% url 'customer_register' %}">
+                Create Customer Account
+            </a>
+            <br>
+            Are you a weaver?
+            <a href="{% url 'seller_register' %}">
+                Register as Seller
+            </a>
+        </div>
+
+        <div class="login-footer">
+            TRADITION WOVEN INTO EVERY THREAD
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,617 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Orders | Betageri</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #fffaf4;
+            color: #44232a;
+        }
+
+        .navbar {
+            background: #722c35;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #e5c783;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-decoration: none;
+        }
+
+        .navbar nav {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .navbar nav a {
+            color: #fffaf4;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .navbar nav a:hover {
+            color: #e5c783;
+        }
+
+        .orders-container {
+            max-width: 1100px;
+            margin: 45px auto;
+            padding: 0 22px;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            color: #b18a48;
+            letter-spacing: 3px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading h1 {
+            color: #722c35;
+            font-size: 34px;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #806d64;
+            line-height: 1.6;
+        }
+
+        .seller-order-card {
+            background: white;
+            border: 1px solid #eadfce;
+            border-radius: 9px;
+            padding: 27px;
+            margin-bottom: 28px;
+            box-shadow: 0 5px 18px rgba(68, 35, 42, 0.05);
+        }
+
+        .seller-order-card > h2 {
+            color: #722c35;
+            font-size: 23px;
+            font-weight: normal;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #eee4d8;
+            margin-bottom: 20px;
+        }
+
+        .order-info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .order-info-item {
+            background: #fffaf4;
+            border: 1px solid #eee4d8;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        .order-info-item > span {
+            display: block;
+            color: #917e73;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .order-info-item strong {
+            color: #44232a;
+            font-size: 14px;
+        }
+
+        .fulfillment-status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #f4eddf;
+            color: #765b2e;
+        }
+
+        .status-delivered {
+            background: #e7f2e5;
+            color: #416b3d;
+        }
+
+        .status-shipped {
+            background: #e7eff9;
+            color: #365c86;
+        }
+
+        .status-cancelled {
+            background: #f9e8e7;
+            color: #a33e38;
+        }
+
+        .status-processing,
+        .status-packed,
+        .status-pending,
+        .status-confirmed {
+            background: #f8f0df;
+            color: #87652e;
+        }
+
+        .delivery-address {
+            margin: 22px 0;
+            padding: 18px;
+            background: #fffaf4;
+            border-left: 3px solid #c6a15b;
+        }
+
+        .delivery-address h4 {
+            color: #722c35;
+            margin-bottom: 9px;
+            font-size: 16px;
+        }
+
+        .delivery-address p {
+            color: #76645d;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            color: #722c35;
+            font-size: 19px;
+            margin: 25px 0 17px;
+        }
+
+        .seller-product-card {
+            border: 1px solid #eee2d2;
+            border-radius: 7px;
+            padding: 20px;
+            margin-bottom: 18px;
+            background: #fffdf9;
+        }
+
+        .seller-product-card h3 {
+            color: #722c35;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .seller-order-product-images {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 17px;
+        }
+
+        .seller-order-product-image {
+            width: 105px;
+            height: 125px;
+            object-fit: cover;
+            border-radius: 5px;
+            border: 1px solid #eadfce;
+        }
+
+        .seller-product-card > p {
+            color: #76645d;
+            font-size: 14px;
+            margin: 9px 0;
+        }
+
+        .order-timeline {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .timeline-step {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 9px;
+            color: #a99a8d;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        .timeline-dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #ddd2c5;
+            border: 2px solid #ddd2c5;
+        }
+
+        .timeline-step.completed {
+            color: #527a48;
+            font-weight: bold;
+        }
+
+        .timeline-step.completed .timeline-dot {
+            background: #527a48;
+            border-color: #527a48;
+        }
+
+        .seller-status-form {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding-top: 18px;
+            border-top: 1px solid #eee4d8;
+        }
+
+        .seller-status-form label {
+            color: #722c35;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .seller-status-form select {
+            padding: 11px;
+            border: 1px solid #d8c9b8;
+            border-radius: 4px;
+            background: white;
+            color: #44232a;
+            font-family: inherit;
+        }
+
+        .seller-status-form button {
+            background: #722c35;
+            color: white;
+            border: none;
+            padding: 12px 19px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .seller-status-form button:hover {
+            background: #44232a;
+        }
+
+        .cancelled-message {
+            color: #a33e38;
+            background: #fdf0ef;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .empty-orders {
+            background: white;
+            border: 1px solid #eadfce;
+            border-radius: 9px;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .empty-orders h2 {
+            color: #722c35;
+            font-weight: normal;
+            margin-bottom: 12px;
+        }
+
+        .empty-orders p {
+            color: #806d64;
+            margin-bottom: 22px;
+        }
+
+        .action-btn {
+            display: inline-block;
+            background: #722c35;
+            color: white;
+            padding: 13px 22px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .action-btn:hover {
+            background: #44232a;
+        }
+
+        footer {
+            background: #44232a;
+            color: #fffaf4;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 65px;
+        }
+
+        footer h2 {
+            color: #e5c783;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #e8d9c9;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .navbar nav {
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .orders-container {
+                margin: 30px auto;
+                padding: 0 14px;
+            }
+
+            .page-heading h1 {
+                font-size: 28px;
+            }
+
+            .seller-order-card {
+                padding: 17px;
+            }
+
+            .order-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .order-timeline {
+                gap: 3px;
+            }
+
+            .timeline-step {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">BETAGERI</a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'seller_dashboard' %}">Dashboard</a>
+        <a href="{% url 'seller_orders' %}">My Orders</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+</header>
+
+<main class="orders-container">
+
+    <div class="page-heading">
+        <p class="eyebrow">SELLER PORTAL</p>
+        <h1>My Orders</h1>
+        <p>Manage orders containing your sarees.</p>
+    </div>
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+            <section class="seller-order-card">
+
+                <h2>Order #{{ order.id }}</h2>
+
+                <div class="order-info-grid">
+
+                    <div class="order-info-item">
+                        <span>Order Date</span>
+                        <strong>{{ order.created_at|date:"d M Y, h:i A" }}</strong>
+                    </div>
+
+                    <div class="order-info-item">
+                        <span>Customer Name</span>
+                        <strong>{{ order.full_name }}</strong>
+                    </div>
+
+                    <div class="order-info-item">
+                        <span>Phone Number</span>
+                        <strong>{{ order.phone_number }}</strong>
+                    </div>
+
+                    <div class="order-info-item">
+                        <span>Order Status</span>
+                        <strong>
+                            <span class="fulfillment-status status-{{ order.status|lower }}">
+                                {{ order.get_status_display }}
+                            </span>
+                        </strong>
+                    </div>
+
+                </div>
+
+                <div class="delivery-address">
+                    <h4>Delivery Address</h4>
+                    <p>
+                        {{ order.address_line_1 }},
+                        {% if order.address_line_2 %}
+                            {{ order.address_line_2 }},
+                        {% endif %}
+                        {{ order.city }},
+                        {{ order.state }} - {{ order.pincode }}
+                    </p>
+                </div>
+
+                <h3 class="section-title">Your Sarees in This Order</h3>
+
+                {% for item in order.items.all %}
+
+                    {% if item.product.seller.user == request.user %}
+
+                        <div class="seller-product-card">
+
+                            <h3>{{ item.product.name }}</h3>
+
+                            <div class="seller-order-product-images">
+                                {% for product_image in item.product.images.all %}
+                                    <img
+                                        src="{{ product_image.image.url }}"
+                                        alt="{{ product_image.alt_text|default:item.product.name }}"
+                                        class="seller-order-product-image"
+                                    >
+                                {% empty %}
+                                    <p>No product images available.</p>
+                                {% endfor %}
+                            </div>
+
+                            <p>Quantity: {{ item.quantity }}</p>
+                            <p>Unit Price: ₹{{ item.unit_price }}</p>
+                            <p>Subtotal: ₹{{ item.subtotal }}</p>
+
+                            <p>
+                                <strong>Fulfillment Status:</strong>
+                                <span class="fulfillment-status status-{{ item.fulfillment_status|lower }}">
+                                    {{ item.get_fulfillment_status_display }}
+                                </span>
+                            </p>
+
+                            {% if item.fulfillment_status == "CANCELLED" %}
+
+                                <p class="cancelled-message">
+                                    This item has been cancelled.
+                                </p>
+
+                            {% else %}
+
+                                <div class="order-timeline">
+
+                                    <div class="timeline-step {% if item.fulfillment_status == 'PROCESSING' or item.fulfillment_status == 'PACKED' or item.fulfillment_status == 'SHIPPED' or item.fulfillment_status == 'DELIVERED' %}completed{% endif %}">
+                                        <span class="timeline-dot"></span>
+                                        <span>Processing</span>
+                                    </div>
+
+                                    <div class="timeline-step {% if item.fulfillment_status == 'PACKED' or item.fulfillment_status == 'SHIPPED' or item.fulfillment_status == 'DELIVERED' %}completed{% endif %}">
+                                        <span class="timeline-dot"></span>
+                                        <span>Packed</span>
+                                    </div>
+
+                                    <div class="timeline-step {% if item.fulfillment_status == 'SHIPPED' or item.fulfillment_status == 'DELIVERED' %}completed{% endif %}">
+                                        <span class="timeline-dot"></span>
+                                        <span>Shipped</span>
+                                    </div>
+
+                                    <div class="timeline-step {% if item.fulfillment_status == 'DELIVERED' %}completed{% endif %}">
+                                        <span class="timeline-dot"></span>
+                                        <span>Delivered</span>
+                                    </div>
+
+                                </div>
+
+                            {% endif %}
+
+                            {% if order.status != "CANCELLED" and item.fulfillment_status != "CANCELLED" %}
+
+                                <form method="POST"
+                                      class="seller-status-form"
+                                      action="{% url 'seller_update_order_status' item.id %}">
+
+                                    {% csrf_token %}
+
+                                    <label for="status-{{ item.id }}">Update Status:</label>
+
+                                    <select name="fulfillment_status" id="status-{{ item.id }}">
+
+                                        <option value="PROCESSING"
+                                            {% if item.fulfillment_status == "PROCESSING" %}selected{% endif %}>
+                                            Processing
+                                        </option>
+
+                                        <option value="PACKED"
+                                            {% if item.fulfillment_status == "PACKED" %}selected{% endif %}>
+                                            Packed
+                                        </option>
+
+                                        <option value="SHIPPED"
+                                            {% if item.fulfillment_status == "SHIPPED" %}selected{% endif %}>
+                                            Shipped
+                                        </option>
+
+                                        <option value="DELIVERED"
+                                            {% if item.fulfillment_status == "DELIVERED" %}selected{% endif %}>
+                                            Delivered
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit">Update Status</button>
+
+                                </form>
+
+                            {% elif order.status == "CANCELLED" %}
+
+                                <p class="cancelled-message">
+                                    This order has been cancelled. You cannot update its status.
+                                </p>
+
+                            {% else %}
+
+                                <p class="cancelled-message">
+                                    This saree item has been cancelled.
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </section>
+
+        {% endfor %}
+
+    {% else %}
+
+        <section class="empty-orders">
+            <h2>No Orders Yet</h2>
+
+            <p>
+                You haven't received any orders for your sarees yet.
+            </p>
+
+            <a href="{% url 'seller_dashboard' %}" class="action-btn">
+                Back to Dashboard
+            </a>
+        </section>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    <h2>BETAGERI</h2>
+    <p>Tradition Woven Into Every Thread.</p>
+</footer>
+
+</body>
+</html>

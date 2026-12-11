@@ -1,0 +1,281 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Status | Betageri</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #fffaf4;
+            color: #44232a;
+        }
+
+        .navbar {
+            background: #722c35;
+            padding: 20px 7%;
+        }
+
+        .logo {
+            color: #e5c783;
+            text-decoration: none;
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .payment-success-container {
+            max-width: 620px;
+            margin: 65px auto;
+            padding: 40px;
+            background: white;
+            border: 1px solid #eadfce;
+            border-radius: 9px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(68, 35, 42, 0.06);
+        }
+
+        .payment-success-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #e8f1e5;
+            color: #527a48;
+            font-size: 40px;
+        }
+
+        .payment-failed-icon {
+            width: 75px;
+            height: 75px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f9e8e7;
+            color: #a33e38;
+            font-size: 38px;
+        }
+
+        .payment-success-container h1 {
+            color: #722c35;
+            font-size: 30px;
+            font-weight: normal;
+            margin-bottom: 15px;
+        }
+
+        .payment-success-container > p {
+            color: #806d64;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .payment-details {
+            background: #fffaf4;
+            border: 1px solid #eee2d2;
+            border-radius: 6px;
+            padding: 22px;
+            margin: 28px 0;
+            text-align: left;
+        }
+
+        .payment-details h2 {
+            color: #722c35;
+            font-size: 20px;
+            margin-bottom: 17px;
+            text-align: center;
+        }
+
+        .payment-details p {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee4d8;
+            color: #806d64;
+            font-size: 13px;
+        }
+
+        .payment-details p:last-child {
+            border-bottom: none;
+        }
+
+        .payment-details strong {
+            color: #44232a;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .checkout-btn {
+            display: inline-block;
+            width: 100%;
+            background: #722c35;
+            color: white;
+            padding: 14px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 14px;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #44232a;
+        }
+
+        .secondary-btn {
+            background: white;
+            color: #722c35;
+            border: 1px solid #c6a15b;
+        }
+
+        .secondary-btn:hover {
+            background: #fff5e5;
+            color: #722c35;
+        }
+
+        footer {
+            background: #44232a;
+            color: #fffaf4;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 65px;
+        }
+
+        footer h2 {
+            color: #e5c783;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #e8d9c9;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .payment-success-container {
+                margin: 30px 14px;
+                padding: 24px 17px;
+            }
+
+            .payment-success-container h1 {
+                font-size: 25px;
+            }
+
+            .payment-details p {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .payment-details strong {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">BETAGERI</a>
+</header>
+
+<main class="payment-success-container">
+
+    {% if payment.status == "SUCCESS" %}
+
+        <div class="payment-success-icon">✓</div>
+
+        <h1>Payment Successful!</h1>
+
+        <p>
+            Thank you for shopping with Betageri.
+            Your payment has been completed successfully.
+        </p>
+
+        <div class="payment-details">
+            <h2>Payment Details</h2>
+
+            <p>
+                <span>Order Number</span>
+                <strong>#{{ payment.order.id }}</strong>
+            </p>
+
+            <p>
+                <span>Transaction Reference</span>
+                <strong>{{ payment.transaction_reference }}</strong>
+            </p>
+
+            <p>
+                <span>Payment Method</span>
+                <strong>{{ payment.get_payment_method_display }}</strong>
+            </p>
+
+            <p>
+                <span>Amount Paid</span>
+                <strong>₹{{ payment.amount }}</strong>
+            </p>
+
+            <p>
+                <span>Payment Status</span>
+                <strong>{{ payment.get_status_display }}</strong>
+            </p>
+        </div>
+
+        <a href="{% url 'download_payment_receipt' payment.id %}"
+           class="checkout-btn">
+            Download Payment Receipt (PDF)
+        </a>
+
+        <a href="{% url 'order_detail' payment.order.id %}"
+           class="checkout-btn secondary-btn">
+            View Order
+        </a>
+
+    {% else %}
+
+        <div class="payment-failed-icon">✕</div>
+
+        <h1>Payment Not Successful</h1>
+
+        <p>
+            Your payment has not been completed.
+            Please try again.
+        </p>
+
+        <a href="{% url 'payment_page' payment.order.id %}"
+           class="checkout-btn">
+            Try Again
+        </a>
+
+        <a href="{% url 'order_detail' payment.order.id %}"
+           class="checkout-btn secondary-btn">
+            View Order
+        </a>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    <h2>BETAGERI</h2>
+    <p>Tradition Woven Into Every Thread.</p>
+</footer>
+
+</body>
+</html>

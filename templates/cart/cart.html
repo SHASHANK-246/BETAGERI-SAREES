@@ -1,0 +1,545 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Shopping Cart | Betageri</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #fffaf4;
+            color: #44232a;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #722c35;
+            color: #fffaf4;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #e5c783;
+        }
+
+        .navbar nav,
+        .nav-actions {
+            display: flex;
+            gap: 28px;
+        }
+
+        .navbar nav a,
+        .nav-actions a {
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .navbar nav a:hover,
+        .nav-actions a:hover {
+            color: #e5c783;
+        }
+
+        /* Main */
+        .cart-container {
+            max-width: 1200px;
+            margin: 55px auto;
+            padding: 0 25px;
+            min-height: 65vh;
+        }
+
+        .cart-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .eyebrow {
+            color: #b28a45;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        .cart-heading h1 {
+            font-size: 38px;
+            color: #722c35;
+            font-weight: normal;
+        }
+
+        /* Cart layout */
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 35px;
+            align-items: start;
+        }
+
+        .cart-products {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 25px;
+            background: white;
+            border: 1px solid #eadfce;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 18px rgba(68, 35, 42, 0.05);
+        }
+
+        .cart-image {
+            width: 155px;
+            height: 190px;
+            flex-shrink: 0;
+            background: #f5eee5;
+            overflow: hidden;
+            border-radius: 5px;
+        }
+
+        .cart-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .no-image {
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #967c70;
+        }
+
+        .cart-product-info {
+            flex: 1;
+        }
+
+        .cart-product-info h3 {
+            font-size: 21px;
+            color: #722c35;
+            margin-bottom: 12px;
+        }
+
+        .cart-product-info p {
+            font-size: 14px;
+            color: #76645d;
+            margin-bottom: 9px;
+        }
+
+        .cart-price {
+            color: #44232a !important;
+            font-size: 19px !important;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        /* Quantity */
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .quantity-control form {
+            display: inline;
+        }
+
+        .quantity-control span {
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .quantity-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #c6a15b;
+            background: #fffaf4;
+            color: #722c35;
+            font-size: 20px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .quantity-btn:hover {
+            background: #722c35;
+            color: white;
+        }
+
+        .remove-cart-btn {
+            border: none;
+            background: transparent;
+            color: #a33d3d;
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 13px;
+            margin: 5px 0 12px;
+        }
+
+        .cart-product-info .cart-subtotal {
+            font-weight: bold;
+            color: #722c35;
+            margin-top: 5px;
+        }
+
+        /* Order summary */
+        .cart-summary {
+            background: white;
+            border: 1px solid #e7d7c0;
+            padding: 28px;
+            border-radius: 8px;
+            box-shadow: 0 5px 18px rgba(68, 35, 42, 0.06);
+        }
+
+        .cart-summary h2 {
+            font-size: 23px;
+            color: #722c35;
+            margin-bottom: 25px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 14px;
+            color: #76645d;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee4d8;
+        }
+
+        .total-row {
+            color: #722c35;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            margin-bottom: 20px;
+        }
+
+        .checkout-btn {
+            display: block;
+            background: #722c35;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #44232a;
+        }
+
+        .continue-shopping {
+            display: block;
+            text-align: center;
+            color: #8b6834;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        .continue-shopping:hover {
+            text-decoration: underline;
+        }
+
+        /* Empty cart */
+        .empty-cart {
+            text-align: center;
+            background: white;
+            border: 1px solid #eadfce;
+            padding: 65px 20px;
+            border-radius: 8px;
+        }
+
+        .empty-cart h2 {
+            color: #722c35;
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .empty-cart p {
+            color: #76645d;
+            margin-bottom: 25px;
+        }
+
+        .empty-cart a {
+            display: inline-block;
+            background: #722c35;
+            color: white;
+            padding: 13px 28px;
+            border-radius: 4px;
+        }
+
+        /* Messages */
+        .toast-container {
+            margin-bottom: 25px;
+        }
+
+        .toast-message {
+            background: #f1e6d3;
+            color: #44232a;
+            border-left: 4px solid #c6a15b;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            transition: opacity 0.4s;
+        }
+
+        .toast-message.hide {
+            opacity: 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #44232a;
+            color: #fffaf4;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 65px;
+        }
+
+        footer h2 {
+            color: #e5c783;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: #e8d9c9;
+        }
+
+        /* Responsive */
+        @media (max-width: 850px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .cart-summary {
+                max-width: 100%;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .navbar nav,
+            .nav-actions {
+                gap: 15px;
+            }
+
+            .cart-container {
+                margin: 35px auto;
+                padding: 0 15px;
+            }
+
+            .cart-heading h1 {
+                font-size: 29px;
+            }
+
+            .cart-item {
+                padding: 12px;
+                gap: 13px;
+            }
+
+            .cart-image {
+                width: 105px;
+                height: 145px;
+            }
+
+            .cart-product-info h3 {
+                font-size: 17px;
+            }
+
+            .cart-product-info p {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">BETAGERI</a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'product_list' %}">Shop Sarees</a>
+    </nav>
+
+    <div class="nav-actions">
+        <a href="/accounts/login/">Login</a>
+    </div>
+</header>
+
+<main class="cart-container">
+
+    {% if messages %}
+        <div class="toast-container" id="toastContainer">
+            {% for message in messages %}
+                <div class="toast-message">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="cart-heading">
+        <p class="eyebrow">YOUR SELECTION</p>
+        <h1>My Shopping Cart</h1>
+    </div>
+
+    {% if cart_items %}
+
+        <div class="cart-layout">
+
+            <div class="cart-products">
+
+                {% for item in cart_items %}
+
+                    <div class="cart-item">
+
+                        <div class="cart-image">
+                            {% if item.product.cover_image %}
+                                <img src="{{ item.product.cover_image.url }}"
+                                     alt="{{ item.product.name }}">
+                            {% else %}
+                                <div class="no-image">No Image</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="cart-product-info">
+
+                            <h3>{{ item.product.name }}</h3>
+
+                            <p>Colour: {{ item.product.colour }}</p>
+                            <p>Fabric: {{ item.product.fabric }}</p>
+
+                            <p class="cart-price">
+                                ₹{{ item.product.price|floatformat:2 }}
+                            </p>
+
+                            <div class="quantity-control">
+
+                                <form method="POST" action="{% url 'update_cart_quantity' item.product.id %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="decrease">
+                                    <button type="submit" class="quantity-btn">−</button>
+                                </form>
+
+                                <span>{{ item.quantity }}</span>
+
+                                <form method="POST" action="{% url 'update_cart_quantity' item.product.id %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="increase">
+                                    <button type="submit" class="quantity-btn">+</button>
+                                </form>
+
+                            </div>
+
+                            <form method="POST" action="{% url 'remove_from_cart' item.product.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="remove-cart-btn">
+                                    Remove
+                                </button>
+                            </form>
+
+                            <p class="cart-subtotal">
+                                Subtotal: ₹{{ item.subtotal|floatformat:2 }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="cart-summary">
+
+                <h2>Order Summary</h2>
+
+                <div class="summary-row">
+                    <span>Total Items</span>
+                    <span>{{ cart_items|length }}</span>
+                </div>
+
+                <div class="summary-row total-row">
+                    <span>Grand Total</span>
+                    <span>₹{{ grand_total|floatformat:2 }}</span>
+                </div>
+
+                <a href="{% url 'checkout' %}" class="checkout-btn">
+                    Proceed to Checkout
+                </a>
+
+                <a href="{% url 'product_list' %}" class="continue-shopping">
+                    Continue Shopping
+                </a>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-cart">
+            <h2>Your cart is empty</h2>
+            <p>Discover beautiful sarees from our weavers.</p>
+
+            <a href="{% url 'product_list' %}">
+                Explore Sarees
+            </a>
+        </div>
+
+    {% endif %}
+
+</main>
+
+<footer>
+    <h2>BETAGERI</h2>
+    <p>Tradition Woven Into Every Thread.</p>
+</footer>
+
+<script>
+    setTimeout(function () {
+        const messages = document.querySelectorAll(".toast-message");
+
+        messages.forEach(function (message) {
+            message.classList.add("hide");
+
+            setTimeout(function () {
+                message.remove();
+            }, 400);
+        });
+    }, 3000);
+</script>
+
+</body>
+</html>

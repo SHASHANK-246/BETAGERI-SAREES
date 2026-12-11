@@ -1,0 +1,449 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details | Betageri</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Georgia, 'Times New Roman', serif;
+            background: #fffaf4;
+            color: #44232a;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            background: #722c35;
+            color: #fffaf4;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #e5c783;
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .navbar nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .navbar nav a {
+            font-size: 13px;
+        }
+
+        .navbar nav a:hover {
+            color: #e5c783;
+        }
+
+        .checkout-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 22px;
+        }
+
+        .checkout-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .eyebrow {
+            color: #b28a45;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        .checkout-heading h1 {
+            color: #722c35;
+            font-size: 36px;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .checkout-heading > p:last-child {
+            color: #806d64;
+            font-size: 14px;
+        }
+
+        .customer-order-card {
+            background: white;
+            border: 1px solid #eadfce;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(68, 35, 42, 0.05);
+        }
+
+        .customer-order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding-bottom: 22px;
+            border-bottom: 1px solid #eee4d8;
+        }
+
+        .customer-order-header h2 {
+            color: #722c35;
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .customer-order-header p {
+            color: #89766c;
+            font-size: 13px;
+        }
+
+        .fulfillment-status {
+            display: inline-block;
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #f5eddd;
+            color: #80602b;
+        }
+
+        .status-delivered {
+            background: #e5f3e7;
+            color: #28683a;
+        }
+
+        .status-shipped {
+            background: #e5effa;
+            color: #285c91;
+        }
+
+        .status-cancelled {
+            background: #fae7e7;
+            color: #a33d3d;
+        }
+
+        .status-confirmed {
+            background: #e9e5f6;
+            color: #5b478c;
+        }
+
+        .customer-order-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            background: #fffaf4;
+            border: 1px solid #eee2d2;
+            padding: 22px;
+            border-radius: 6px;
+            margin: 25px 0;
+        }
+
+        .customer-order-summary div {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .customer-order-summary span {
+            color: #806d64;
+            font-size: 13px;
+        }
+
+        .customer-order-summary strong {
+            color: #722c35;
+            font-size: 22px;
+        }
+
+        .customer-order-items {
+            padding: 25px 0;
+            border-bottom: 1px solid #eee4d8;
+        }
+
+        .customer-order-items h3 {
+            color: #722c35;
+            font-size: 21px;
+            font-weight: normal;
+            margin-bottom: 20px;
+        }
+
+        .customer-order-history-item {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f2ebe3;
+        }
+
+        .customer-order-history-item:last-child {
+            border-bottom: none;
+        }
+
+        .customer-order-history-images {
+            width: 105px;
+            height: 125px;
+            flex-shrink: 0;
+            background: #f5eee5;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .customer-order-history-images img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .no-order-image {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #967c70;
+            font-size: 12px;
+        }
+
+        .customer-order-history-details h4 {
+            color: #722c35;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .customer-order-history-details p,
+        .customer-order-items > p {
+            color: #76645d;
+            font-size: 14px;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .customer-order-footer {
+            padding-top: 25px;
+        }
+
+        .checkout-btn {
+            display: inline-block;
+            background: #722c35;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .checkout-btn:hover {
+            background: #44232a;
+        }
+
+        footer {
+            background: #44232a;
+            color: #fffaf4;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 65px;
+        }
+
+        footer h2 {
+            color: #e5c783;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #e8d9c9;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 18px 5%;
+            }
+
+            .navbar nav {
+                gap: 13px;
+            }
+
+            .checkout-container {
+                margin: 30px auto;
+                padding: 0 13px;
+            }
+
+            .checkout-heading h1 {
+                font-size: 29px;
+            }
+
+            .customer-order-card {
+                padding: 18px;
+            }
+
+            .customer-order-summary {
+                padding: 15px;
+            }
+
+            .customer-order-history-item {
+                gap: 13px;
+            }
+
+            .customer-order-history-images {
+                width: 85px;
+                height: 110px;
+            }
+
+            .customer-order-history-details h4 {
+                font-size: 16px;
+            }
+
+            .customer-order-history-details p {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="/" class="logo">BETAGERI</a>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="{% url 'product_list' %}">Shop Sarees</a>
+        <a href="{% url 'customer_dashboard' %}">Dashboard</a>
+        <a href="{% url 'order_history' %}">My Orders</a>
+        <a href="{% url 'logout' %}">Logout</a>
+    </nav>
+</header>
+
+<main class="checkout-container">
+
+    <div class="checkout-heading">
+        <p class="eyebrow">YOUR BETAGERI JOURNEY</p>
+        <h1>Order Details</h1>
+        <p>Order #{{ order.id }}</p>
+    </div>
+
+    <section class="customer-order-card">
+
+        <div class="customer-order-header">
+            <div>
+                <h2>Order #{{ order.id }}</h2>
+                <p>{{ order.created_at|date:"d M Y, h:i A" }}</p>
+            </div>
+
+            <span class="fulfillment-status status-{{ order.status|lower }}">
+                {{ order.get_status_display }}
+            </span>
+        </div>
+
+        <div class="customer-order-summary">
+            <div>
+                <span>Total Amount</span>
+                <strong>₹{{ order.total_amount }}</strong>
+            </div>
+
+            <div>
+                <span>Total Items</span>
+                <strong>{{ order.items.count }}</strong>
+            </div>
+        </div>
+
+        <div class="customer-order-items">
+            <h3>Purchased Sarees</h3>
+
+            {% for item in order.items.all %}
+
+                <div class="customer-order-history-item">
+
+                    <div class="customer-order-history-images">
+
+                        {% if item.product.cover_image %}
+                            <img src="{{ item.product.cover_image.url }}"
+                                 alt="{{ item.product.name }}">
+
+                        {% elif item.product.images.all %}
+                            {% for product_image in item.product.images.all|slice:":1" %}
+                                <img src="{{ product_image.image.url }}"
+                                     alt="{{ item.product.name }}">
+                            {% endfor %}
+
+                        {% else %}
+                            <div class="no-order-image">No Image</div>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="customer-order-history-details">
+                        <h4>{{ item.product.name }}</h4>
+                        <p>Quantity: {{ item.quantity }}</p>
+                        <p>Unit Price: ₹{{ item.unit_price }}</p>
+                        <p>Subtotal: ₹{{ item.subtotal }}</p>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+        </div>
+
+        <div class="customer-order-items">
+            <h3>Delivery Address</h3>
+            <p>{{ order.full_name }}</p>
+            <p>{{ order.address_line_1 }}</p>
+
+            {% if order.address_line_2 %}
+                <p>{{ order.address_line_2 }}</p>
+            {% endif %}
+
+            <p>{{ order.city }}, {{ order.state }} - {{ order.pincode }}</p>
+            <p>Phone: {{ order.phone_number }}</p>
+        </div>
+
+        <div class="customer-order-items">
+            <h3>Payment Information</h3>
+
+            {% if payment %}
+                <p>Status: {{ payment.get_status_display }}</p>
+                <p>Method: {{ payment.get_payment_method_display }}</p>
+
+                {% if payment.transaction_reference %}
+                    <p>Transaction Reference: {{ payment.transaction_reference }}</p>
+                {% endif %}
+            {% else %}
+                <p>No successful payment recorded yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="customer-order-footer">
+            <a href="{% url 'order_history' %}" class="checkout-btn">
+                Back to My Orders
+            </a>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    <h2>BETAGERI</h2>
+    <p>Tradition Woven Into Every Thread.</p>
+</footer>
+
+</body>
+</html>
